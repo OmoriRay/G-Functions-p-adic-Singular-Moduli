@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite this preprint using the author and version below."
+title: "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds"
+authors:
+  - family-names: "omoriray"
+version: "1.0.0"
+date-released: "2026-12-27"
+keywords:
+  - "singular moduli"
+  - "p-adic approximation"
+  - "G-functions"
+  - "complex multiplication"
+  - "ternary quadratic forms"
+  - "MSC 2020 11G15"
+  - "MSC 2020 11J61"
+  - "MSC 2020 11J91"
+abstract: "We prove logarithmic p-adic approximation for an explicit infinite family of non-CM centers and their prime-to-p isogenous targets. We give a simultaneous obstruction, average full orbit sums over discriminants and count exceptional roots in each imaginary quadratic field."
+preferred-citation:
+  type: unpublished
+  title: "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds"
+  authors:
+    - family-names: "omoriray"
+  year: 2026
+  month: 12
+  notes: "Preprint v1.0.0, December 27, 2026."
