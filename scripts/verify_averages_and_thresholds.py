@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as F
 from functools import cache
 from itertools import combinations, product
-from math import comb, factorial, gcd, inf, isqrt, log
+from math import comb, factorial, gcd, inf, isqrt
 
 
 # Certified complex interval arithmetic.
@@ -126,7 +126,7 @@ def H(D):
 
 def val(n, p):
     if not n:
-        return float("inf")
+        return inf
     k = 0
     while n % p == 0:
         n //= p
@@ -162,9 +162,10 @@ def rational_roots(c, p, digits=18):
             else:
                 child = [a*p**j for j, a in enumerate(d)]
                 content = gcd(*child)
-                assert content and step < p**100
+                assert content and step < p**digits, "Insufficient precision to separate roots"
                 yield from visit([a//content for a in child], x+step*i, step*p)
     roots = list(visit(c, 0, 1))
+    assert len(set(roots)) == len(roots)
     assert all(evaluate(c, r) % p**digits == 0 for r in roots)
     return roots
 
@@ -391,7 +392,7 @@ def local(h):
                 pairs += 1
                 deep += m >= 2
     print("same-field pairs:", pairs, "m>=2:", deep, "ramified/high-layer roots:", fractional)
-    assert pairs and fractional
+    assert (pairs, deep, fractional) == (3709, 0, 106)
     # Sharpness of the integer-factor step; no claim of CM realization.
     for p in (2, 3, 5, 13, 19):
         for m in range(1, 10):
@@ -408,8 +409,11 @@ def lattice(h):
     limit = max(h)
     cnt, boxes, residues = Counter(), Counter(), Counter()
     for c in range(isqrt(7*limit//13)+1):
-        for b in range(-20, 21):
-            for a in range(-20, 21):
+        # The displayed sum of three squares bounds both search ranges.
+        bmax = (isqrt(7*limit//91)+c)//2
+        amax = (isqrt(7*limit)+c)//7
+        for b in range(-bmax, bmax+1):
+            for a in range(-amax, amax+1):
                 n = 7*a*a+2*a*c+15*c*c+52*b*(b+c)
                 assert 7*n == (7*a+c)**2+91*(2*b+c)**2+13*c*c
                 if (c, b, a) <= (0, 0, 0) or gcd(a, b, c) != 1 or n > limit or n % 13 == 0:
@@ -436,10 +440,18 @@ def lattice(h):
                     residues[i, j] += 1
                     u = [l*x % 13 for l, x in enumerate(u) if l]
                     assert any(u)
-    assert sorted(boxes.values()) == sorted(t for t in residues.values() if t)
+    assert sum(residues.values()) == sum(cnt.values())
+    assert sorted(boxes.values()) == sorted(residues.values())
+    assert Counter(boxes.values()) == {1: 38, 2: 28, 3: 77, 4: 21, 5: 5}
+    assert sum(cnt.values()) == 434
     # Outside the small theta sample: x=(+/-1,13,0) give exact m=2.
-    n = 7+52*13**2
-    assert n == 8795 and n > 13**3 and v(26, 13) == 1
+    directions = []
+    for a, b, c in ((1, 13, 0), (-1, 13, 0)):
+        assert gcd(a, b, c) == 1 and (7*a+c) % 13
+        n = 7*a*a+2*a*c+15*c*c+52*b*(b+c)
+        assert n == 8795 and field(n) == 8795 and n > 13**3
+        directions.append((F(b, 7*a+c), F(c, 7*a+c)))
+    assert 1+min(v(x-y, 13) for x, y in zip(*directions)) == 2
     print("p=13 lattice vs residue factors:", sum(cnt.values()), "roots, level 2 histogram:",
           sorted(Counter(boxes.values()).items()))
 
@@ -486,19 +498,129 @@ def barriers(h):
                 for l in range(d):
                     z[j-d+l] -= z[j]*f[l]
             cols.append(z[:d])
-        prev = 1
+        prev = sign = 1
         for j in range(d-1):
             k = next(k for k in range(j, d) if cols[k][j])
-            cols[k], cols[j] = cols[j], cols[k]
+            if k != j:
+                cols[k], cols[j] = cols[j], cols[k]
+                sign = -sign
             for i in range(j+1, d):
                 for t in range(j+1, d):
                     a = cols[i][t]*cols[j][j]-cols[i][j]*cols[j][t]
                     assert a % prev == 0
                     cols[i][t] = a//prev
             prev = cols[j][j]
-        assert abs(cols[-1][-1]) == abs(shifted(f, 5, 14)[0]**2*shifted(f, -2, 3)[0])
-    assert count >= 7
+        assert sign*cols[-1][-1] == (-1)**d*shifted(f, 5, 14)[0]**2*shifted(f, -2, 3)[0]
+    assert count == 9
     print("resultant checks:", len(h), "Phi_2 identities:", count)
+
+
+def single_field():
+    # In the basis (omega, pi, w), I*pi has coordinates (-2,-7,14).
+    # Check the norm, content and the exact marked distance on the conic.
+    def point(u):
+        a, b, f = 1-52*u*u, 2*u, 1+52*u*u
+        x, y, z = a-2*b, -7*b, 14*b
+        n = 7*x*x+2*x*z+15*z*z+52*y*(y+z)
+        assert gcd(a, b) == gcd(x, y, z) == 1 and (7*x+z) % 13
+        assert n == 7*f*f and n % 4 == 3 and n % 49 and n % 13
+        return n, F(b, a), F(y, 7*x+z), F(z, 7*x+z)
+
+    sample = [91*j for j in range(1, 31)]+[91+7*13**j for j in range(2, 16)]
+    for u, w in combinations(sample, 2):
+        _, t, x, y = point(u)
+        _, s, a, b = point(w)
+        assert v(u-w, 13) == v(t-s, 13) == min(v(x-a, 13), v(y-b, 13))
+    for numerator, denominator in ((3, 5), (1, 1), (2, 1)):
+        # Use integer powers to round ceil((A+1)*log_13 N).
+        u, last = 91, 0
+        for step in range(3):
+            n, t, _, _ = point(u)
+            k, q = 0, 1
+            target = n**(numerator+denominator)
+            while q < target:
+                q *= 13**denominator
+                k += 1
+            choices = [u+7*13**j for j in (k, k+1)]
+            assert k > last and v(choices[0]-choices[1], 13) == k
+            for j, w in enumerate(choices, k):
+                m, s, _, _ = point(w)
+                assert m > n and v(t-s, 13) == j
+                assert 13**((1+j)*denominator) > n**numerator
+            last = k+step%2
+            u = choices[step%2]
+    print("one field d=-7 at 13:", len(list(combinations(sample, 2))),
+          "conic distances and 18 strict approximation steps")
+
+
+def orbit_checks(h):
+    # Compare every polynomial, then recover truncated and full sums
+    # independently of the Newton polygon slopes by Gauss minima.
+    assert len(h) == 180 and sum(len(f)-1 for f in h.values()) == 953
+    for n, f in h.items():
+        assert tuple(f) == H(-n)
+    ties = ramified = empty = 0
+    for p, residue in ((13, 5), (19, 7)):
+        a, b = 2*residue+p, 2
+        for n, f in h.items():
+            g = shifted(f, a, b)
+            z = depths(f, a, b, p)
+            total, nearest = v(g[0], p), z[0]
+            assert len(z) == len(f)-1
+            assert nearest == max(F(total-v(c, p), i) for i, c in enumerate(g) if i and c)
+            assert sum(z[1:]) == total-nearest
+            empty += nearest == 0
+            ties += nearest > 0 and z.count(nearest) > 1
+            for cutoff in (F(1, 2), F(1), F(2), F(3)):
+                assert min(v(c, p)+i*cutoff for i, c in enumerate(g) if c) == sum(
+                    min(t, cutoff) for t in z)
+            if n % p == 0 and nearest:
+                k = v(isqrt(n//field(n)), p)
+                m = 2*p**k if field(n) % p == 0 else (p+1)*p**(k-1)
+                assert all(t == F(1, m) for t in z if t)
+                ramified += not k
+    assert (ties, empty, ramified) == (162, 172, 21)
+    print("Fourier/theta agreement on 180 orders, 1440 truncations,",
+          ties, "positive ties,", empty, "empty orbits,", ramified, "ramified orders")
+
+
+def threshold_tests():
+    # x,y model log_p N in increasing order. Test the two strict
+    # inequalities separately, including the levels below the cutoff.
+    grid = [F(i, 4) for i in range(1, 81)]
+    counts = Counter()
+    for start in range(1, 7):
+        A = F(start, 2*start-1)
+        B = 1/(2*A-1)
+        data = [(x, m) for x in grid for m in range(1, 14) if m > A*x]
+        assert A*B == start and (B, start) not in data and (B, start+1) in data
+        growth = {x: B+(4*A-1)*(x-B) for x in grid}
+        seen = Counter()
+        for (x, n), (y, k) in combinations(data, 2):
+            level = min(n, k)
+            bound = 2*level-1
+            total = x+y
+            if total == 2*bound:
+                seen["boundary"] += 1
+            if total <= 2*bound:
+                continue
+            assert y > growth[x]
+            if y <= 2*B:
+                assert bound < 2*B
+            if level >= start:
+                # k <= n would force y < k/A <= 2*k-1 < (x+y)/2.
+                assert x < y and n < k
+                seen["ordered"] += 1
+            elif n >= k:
+                assert bound < y < k/A and y < B
+                seen["tie" if n == k else "reversed"] += 1
+        assert seen["ordered"] and seen["boundary"]
+        if start > 1:
+            assert seen["tie"] and seen["reversed"]
+        counts.update(seen)
+    print("threshold grid:", counts["ordered"], "ordered pairs at or above the cutoff,",
+          counts["boundary"], "excluded equalities,", counts["tie"], "ties and",
+          counts["reversed"], "reversals below it")
 
 
 def elliptic_counterexample():
@@ -548,9 +670,11 @@ def check_auxiliary():
                     for t in range(degree):
                         f[len(f)-degree+t] -= leading*h[t]
                 cols.append(f+[0]*(degree-len(f)))
-            assert abs(determinant(cols)) == abs(cost(5, 14)**power*cost(-2, 3))
+            # Each bY-a contributes (-1)^degree times b^degree H(a/b).
+            sign = (-1)**(degree*(power+1))
+            assert determinant(cols) == sign*cost(5, 14)**power*cost(-2, 3)
             count += 1
-    # C4 for conductor one and ell=2: inert/ramified/split, with units.
+    # Conductor one and ell=2: inert/ramified/split, with units.
     for n in (3, 4, 7, 8, 11, 19, 43):
         j = -H(-n)[0]
         horizontal = 1 if n % 2 == 0 else (2 if n % 8 == 7 else 0)
@@ -646,10 +770,13 @@ def check_average():
                         same += 1
                 roots.append((x, n))
         print(f"D  p={p}, X={bound}, h-sum={degree}, depth units={mass},"
-              f" mean per root={mass*log(p)/degree:.6f},"
-              f" mean per D={float(normalized)*log(p)/(bound//2):.6f}")
-        assert mass > 0
-    assert pairs >= 100 and same >= 4
+              f" mean per root/log p={F(mass, degree)},"
+              f" mean per D/log p={normalized/(bound//2)}")
+        assert degree == 444 and mass == {13: 222, 19: 156}[p]
+        assert normalized/(bound//2) == {13: F(667, 1320), 19: F(1211543, 3603600)}[p]
+    assert (pairs, same) == (601, 18)
+    for n in (7, 8):
+        assert depths(H(-n), 5, 14, 13) == [1] and 13**5 > n**6
     print(f"D  {pairs} actual CM pairs, {same} same-field norm gaps")
 
 
@@ -673,7 +800,7 @@ def check_lattice():
             assert norm_product == (1+s)**2
             assert (norm_product-dot(v, w)**2)//4 == s
             assert F(m, 2*m-1) * (2*m-1) == m
-    # Count primitive vectors directly and compare with the sliced count.
+    # Count primitive vectors on the three nested congruence lattices.
     p, bound = 7, 12000
     reach = isqrt(bound)
     counts = []
@@ -689,7 +816,7 @@ def check_lattice():
                 for z in range(-s+(2*x+s) % step, s+1, step):
                     count += gcd(x, y, z) == 1
         counts.append(count)
-    assert counts[0] > counts[1] > counts[2] > 0
+    assert counts == [281333, 5743, 121]
     print("D  18 lattice volume and norm tests; primitive slice counts", counts)
 
 
@@ -697,6 +824,9 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
     polynomials = class_polys(360)
+    orbit_checks(polynomials)
+    single_field()
+    threshold_tests()
     check_auxiliary()
     check_grid()
     check_average()

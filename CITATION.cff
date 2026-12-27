@@ -3,18 +3,20 @@ message: "Please cite this preprint using the author and version below."
 title: "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds"
 authors:
   - family-names: "omoriray"
-version: "1.0.0"
-date-released: "2026-12-27"
+version: "2.0.0"
+date-released: "2026-12-28"
 keywords:
   - "singular moduli"
   - "p-adic approximation"
   - "G-functions"
+  - "Picard-Fuchs equations"
   - "complex multiplication"
   - "ternary quadratic forms"
   - "MSC 2020 11G15"
   - "MSC 2020 11J61"
   - "MSC 2020 11J91"
-abstract: "We prove logarithmic p-adic approximation for an explicit infinite family of non-CM centers and their prime-to-p isogenous targets. We give a simultaneous obstruction, average full orbit sums over discriminants and count exceptional roots in each imaginary quadratic field."
+  - "MSC 2020 11R52"
+abstract: "For primes p congruent to 3 modulo 4, including 3, we prove logarithmic p-adic approximation bounds for explicit non-CM centers on nonreal Gaussian rays and for their fixed isogenous targets. A single Pade determinant gives a simultaneous bound for independently chosen CM roots at several primes. For arbitrary algebraic non-CM centers we retain the closest root in full orbit averages over discriminants and obtain an effective root-weighted estimate at good primes. In one imaginary quadratic field the exceptional count is doubly logarithmic at threshold one uniformly in p and above one half for fixed local data. Transcendental centers in Q_13 attain this order for field discriminant -7."
 preferred-citation:
   type: unpublished
   title: "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds"
@@ -22,4 +24,4 @@ preferred-citation:
     - family-names: "omoriray"
   year: 2026
   month: 12
-  notes: "Preprint v1.0.0, December 27, 2026."
+  notes: "Preprint v2.0.0, December 28, 2026."

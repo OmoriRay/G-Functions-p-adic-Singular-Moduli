@@ -2,11 +2,11 @@
 import sys
 from fractions import Fraction as F
 from itertools import combinations, combinations_with_replacement, product
-from math import comb, factorial, gcd, isqrt, lcm, log
+from math import comb, factorial, gcd, isqrt, lcm, prod
 
 sys.dont_write_bytecode = True
 from verify_averages_and_thresholds import (
-    H, class_polys, convolution, echelon, poly_product, rank_mod, shifted,
+    H, SERIES, class_polys, convolution, echelon, poly_product, rank_mod, shifted,
     truncated_product, v, val,
 )
 
@@ -39,25 +39,15 @@ def check_periods():
         loss = 3*(n//2) + 2*(n % 2) + val(factorial(n), 2)
         assert max(-vp(a[n], 2), -vp(b[n], 2)) == loss
         for f in (a, b, c, d):
-            assert (2**(5*n) * denominator) % f[n].denominator == 0
+            assert (2**(5*n//2) * denominator) % f[n].denominator == 0
+            assert val(f[n].denominator, 2) <= 5*n//2
         for f, g in ((a, c), (b, d)):
             assert 2*((n-1)*(g[n-1]-f[n-1])-n*(g[n]-f[n])) == g[n-1]
             assert 2*(-2*n*g[n]+(n-1)*g[n-1]) == -f[n-1]+g[n-1]
-    delta = F(1, 64)
-    assert (16-2*delta) - 15*(1+3*delta) == F(17, 64)
-    # log(2) < 1. Certify the threshold using a positive atanh series.
-    assert 15*(34*16*1024+1+32*delta) < 10**7
-    p = 19
-    k = int(10**7 * 64 / (17*log(p))) + 1
-    x = F(p-1, p+1)
-    lower = 2*sum(x**j/j for j in range(1, 241, 2))
-    upper = lower + 2*x**241/(241*(1-x*x))
-    assert (k-1)*upper*17/64 <= 10**7 < k*lower*17/64
-    # Target of the isogeny x -> x+a+b/x, at s=0.
-    assert 256*33**3//32 == 287496 and 287496 % p == 7
-    assert (287496*63//22) % p != 0
-    print(f"A  {size} Picard-Fuchs terms, determinant, denominators and radii;"
-          f" p=19 first sufficient k={k}")
+    assert a[2] == F(1, 8) and b[2] == F(3, 16)
+    assert all(2*n < 3**(n-1) for n in range(3, size))
+    print(f"A  {size} Picard-Fuchs terms, determinant, denominators and radii")
+    return a, b, c, d
 
 
 def pair_mul(z, w, m):
@@ -129,16 +119,14 @@ def norm_candidates(n, p):
 def check_cm_elimination():
     digits = 11
     a, b, _, _ = periods(2*digits+3)
-    total = mixed = 0
-    for p in (7, 11, 19):
+    total = mixed = wild = 0
+    for p in (3, 7, 11, 19):
         mod = p**digits
         # Evaluate at pX, including rational Taylor denominators.
-        def scaled(f):
-            coeff = [v*p**j for j, v in enumerate(f)]
-            return [v.numerator*pow(v.denominator, -1, mod) % mod for v in coeff]
-
-        af, bf = scaled(a), scaled(b)
-        for n in (8, 11, 15, 20, 23, 24, 28, 39, 43, 47, 59, 68, 80, 87, 92, 107, 115):
+        af, bf = (scaled_period(row, p, digits) for row in (a, b))
+        for n in range(3, 121):
+            if n % 4 not in (0, 3):
+                continue
             if pow(-n, (p-1)//2, p) != p-1:
                 continue
             for t in gaussian_roots(legendre_cm_equation(n, p), p, digits):
@@ -151,15 +139,97 @@ def check_cm_elimination():
                              if (r*u+s*v) % mod == 0]
                 assert solutions, (p, n, t, u, v)
                 total += 1
+                wild += p == 3
                 mixed += all(r*s != 0 for r, s in solutions)
     print(f"A  CM period elimination mod p^{digits} on {total} marked roots,"
-          f" {mixed} requiring both coefficients")
-    assert total >= 10 and mixed >= 2
+          f" {mixed} requiring both coefficients, {wild} at p=3")
+    assert (total, mixed, wild) == (356, 244, 42)
+
+
+def hensel_tests():
+    # At 3 all three elliptic residues coalesce. Perturb a mixed lift
+    # of J=-3375 by a prescribed amount and measure the derivative loss.
+    p, digits = 3, 18
+    mod = p**digits
+    t = next(t for t in gaussian_roots(legendre_cm_equation(7, p), p, digits)
+             if t[0] % p and t[1] % p)
+    num = [256*a for a in poly_product([3, -3, 1], poly_product([3, -3, 1], [3, -3, 1]))]
+    den = poly_product([1, -2, 1], [4, -4, 1])
+    f = poly_sum(num, [3375*a for a in den])
+    derivative = [i*a for i, a in enumerate(f)][1:]
+    for m in range(6, 13):
+        s = (3*t[0]+3**m, 3*t[1])
+        assert min(val(x, p) for x in pair_eval(den, s, mod)) == 0
+        loss = min(val(x, p) for x in pair_eval(derivative, s, mod))
+        depth = min(val(x, p) for x in pair_eval(f, s, mod))
+        assert loss == 5 and depth == m+loss > 2*loss
+
+    # Degree two quotient, including its first derivative at the base.
+    def target(s):
+        a, b = 2*s-6, (1-s)**2
+        return F(256*(a*a-3*b)**3, b*b*(a*a-4*b))
+
+    from verify_averages_and_thresholds import evaluate, phi2
+    assert target(0) == 287496 and 287496 % 19 == 7
+    assert F(-54, 33)+4+F(1, 2) == F(63, 22)
+    for s in (-5, -1, 0, 3, 6, 19, 19**2):
+        source = F(evaluate(num, s), evaluate(den, s))
+        assert evaluate(phi2(source), target(s)) == 0
+    assert vp((target(19)-target(0))/19-287496*F(63, 22), 19) >= 1
+    assert vp(target(19)-target(-19), 19) == 1
+    print("A  seven wild Legendre perturbations at 3 and seven exact degree-two quotients")
+
+
+def check_degree_three():
+    # Recover symmetric Phi_3 by cancelling poles of Phi_3(j(q),j(q^3)).
+    # Every series below includes the shift by q^12 when added to the sum.
+    length = 40
+    j = [1]+SERIES[:length-1]
+    j3 = [j[n//3] if n % 3 == 0 else 0 for n in range(length)]
+
+    def powers(a):
+        out = [[1]+[0]*(length-1)]
+        for _ in range(4):
+            out.append(truncated_product(out[-1], a))
+        return out
+
+    x, y = powers(j), powers(j3)
+    total, phi = [0]*length, {}
+
+    def add_term(i, k, c):
+        phi[i, k] = c
+        offset = 12-i-3*k
+        for n, a in enumerate(truncated_product(x[i], y[k])[:length-offset]):
+            total[n+offset] += c*a
+
+    add_term(4, 0, 1)
+    add_term(0, 4, 1)
+    for k in reversed(range(4)):
+        for i in reversed(range(k+1)):
+            c = -total[12-i-3*k]
+            add_term(i, k, c)
+            if i != k:
+                add_term(k, i, c)
+    assert not any(total)
+    assert [phi[i, 0] for i in range(5)] == poly_product([0, 1],
+        poly_product([12288000, 1], poly_product([12288000, 1], [12288000, 1])))
+    # The returning CM pair is (0,0). The degree equals the residue
+    # characteristic, and the characteristic-zero derivative has loss 3.
+    for k in (8, 10, 20):
+        t = 3**k-27
+        a = F((t+27)*(t+3)**3, t)
+        b = F((t+27)*(t+243)**3, t**3)
+        assert a.denominator > 1 and b.denominator > 1
+        assert sum(c*a**i*b**h for (i, h), c in phi.items()) == 0
+        loss = vp(sum(i*c*a**(i-1)*b**h for (i, h), c in phi.items() if i), 3)
+        assert loss == vp(phi[1, 0], 3) == 3 and vp(b, 3) == k > 2*loss
+        assert vp(a, 3) == k and vp(a, 3) >= vp(b, 3)-loss
+    print("A  Phi_3 Fourier identity and three isogeny returns at p=3")
 
 
 def check_quaternion_signs():
     even = odd = 0
-    for p in (7, 11, 19):
+    for p in (3, 7, 11, 19):
         for a, b, c in product((0, 1, 2, p, p*p, 2*p), repeat=3):
             if a == b == c == 0:
                 continue
@@ -187,14 +257,15 @@ def check_tensor_rank():
             for k in range(shifts):
                 rows.append([0]*k+coeff[:size-k])
         assert rank_mod(rows, p) == len(rows)
-    for r in range(1, 31):
-        dimension = comb(r+3, 3)**2
-        eps = F(1, 8*dimension)
-        cost = (dimension-1)*(34*r*dimension**2/eps+1+32*r*eps)
-        assert cost < 500*r*dimension**4
-        assert 1-(3*dimension-1)*eps > F(5, 8)
-    print("A  tensor Taylor ranks 48/48 and 100/100 mod 1009; 30 multi-prime budgets")
-
+    # Specialize i to a square root of -1. Separate a nonreal ray
+    # from the degenerate real ray, where the tensor is symmetric.
+    i = next(a for a in range(p) if a*a % p == p-1)
+    for u, w, expected in ((1+i, 1-i, 16), (1, 1, 10)):
+        def scaled(row, t):
+            return [x*pow(t, j, p) % p for j, x in enumerate(row)]
+        rows = [truncated_product(scaled(a, u), scaled(b, w)) for a, b in product(y, repeat=2)]
+        assert rank_mod(rows, p) == expected
+    print("A  Taylor ranks 48/48 and 100/100 mod 1009; mixed and real rays 16/10")
 
 
 def check_monodromy():
@@ -220,7 +291,8 @@ def series(count):
     assert [x-z for x, z in zip(convolution(a, d, count), convolution(b, c, count))] == [1]+[0]*(count-1)
     for j in range(1, count):
         for row in y:
-            assert (2**(5*j)*lcm(*range(1, 2*j+1))) % row[j].denominator == 0
+            assert (2**(5*j//2)*lcm(*range(1, 2*j+1))) % row[j].denominator == 0
+            assert v(row[j].denominator, 2) <= 5*j//2
         assert max(-v(row[j], 2) for row in (a, b)) == (3*j+1)//2 + v(factorial(j), 2)
     assert b[0] == 0 and b[2]-b[1]*a[1] == F(1, 8)
     return y
@@ -228,6 +300,14 @@ def series(count):
 
 def residues(row, p):
     return [x.numerator*pow(x.denominator, -1, p) % p for x in row]
+
+
+def scaled_period(row, p, digits):
+    # At pX the nth term has norm <= 2n/p^n for integral X.
+    # This decreases with n, so the first omitted order bounds the tail.
+    stop = 2*digits+1
+    assert len(row) >= stop and 2*stop <= p**(stop-digits)
+    return residues([x*p**j for j, x in enumerate(row[:stop])], p**digits)
 
 
 def pade(y):
@@ -248,7 +328,7 @@ def pade(y):
     for j in sorted(piv, reverse=True):
         coeff[j] = -sum(x*b for x, b in zip(coeff, piv[j])) % p
     order = next(i for i, t in enumerate(zip(*cols)) if sum(x*b for x, b in zip(coeff, t)) % p)
-    assert order >= width-1
+    assert order == width-1 == 63
     # D G of the tensor in row-major order, with the second argument -s.
     D = [4, 0, -5, 0, 1]
     edges = []
@@ -275,6 +355,10 @@ def pade(y):
             for k, x in enumerate(convolution(q[i], factor)):
                 u[col][k] += x
         q = [[x*pow(j+1, -1, p) % p for x in row] for row in u]
+    # Pivot columns of the transpose give the least increasing indices.
+    indices = list(echelon(zip(*evaluations), p))
+    assert sorted(indices) == list(range(2, 18)) and j == 17
+    assert sum(indices)-sum(range(16)) == 2*16
     assert len(echelon(evaluations[:16], p)) < 16 and len(echelon(evaluations, p)) == 16
     print("PF terms:", len(y[0]), "tensor ranks 16/100, Pade order:", order, "rank recovered at j =", j)
 
@@ -292,48 +376,95 @@ def transport(y):
             a, b = b, c
             yield b
     tests = 0
-    for p in (7, 11, 19):
+    for p in (3, 7, 11, 19):
         m = (p**(5 if p == 7 else 3)+1)//2
-        mod = p**8
-        A, B, C, D = [sum(residues([x*p**j for j, x in enumerate(row[:25])], mod)) % mod
-                      for row in y]
+        digits = 8
+        mod = p**digits
+        A, B, C, D = [sum(scaled_period(row, p, digits)) % mod for row in y]
         prev = None
         for n, (base, moving) in enumerate(zip(coeff(-1, m), coeff(p-1, m))):
             if n and (2*n-1) % p == 0:
                 q = p**(1+v(2*n-1, p))
+                assert mod % q == 0
                 assert (4*prev[1]-4*A*prev[0]-B*base) % q == 0
                 assert (moving-4*C*prev[0]-D*base) % q == 0
                 tests += 1
             prev = base, moving
+    assert 2*tests == 2896
     print("formal primitive congruences:", 2*tests)
 
 
 def budgets():
-    delta = F(1, 64)
-    assert (16-2*delta)-15*(1+3*delta) == F(17, 64)
-    assert 15*(34*16*1024+1+32*delta) < 10**7
-    for r in range(1, 101):
+    # Each Taylor condition is cleared separately. The archimedean
+    # bounds are linear combinations of log 2 and log |zeta|.
+    delta = F(1, 10)
+
+    def price(r, log2, ray):
         d = comb(r+3, 3)**2
-        e = F(1, 8*d)
-        assert (d-1)*(34*r*d*d/e+1+32*r*e) < 500*r*d**4
-        assert (d-2*e)-(d-1)*(1+3*e) == F(5, 8)+e
-    # Range reduce log(p) first, then enclose both logs by positive series.
+        harmonic = sum(F(1, j) for j in range(1, 2*r+1))
+        a = (F(5, 2)+4*harmonic)*log2+ray
+        b = (4+4*harmonic+9*r)*log2+4*ray
+        return (d-1)*((d-delta)**2*a/(2*delta)+log2)+delta*b
+
     def logs(x):
         t = (x-1)/(x+1)
         lo = 2*sum(t**j/j for j in range(1, 41, 2))
         return lo, lo+2*t**41/(41*(1-t*t))
-    ks = {}
-    for p in (7, 11, 19, 43, 103):
+
+    def log_prime(p):
         a = p.bit_length()-1
-        low, high = [a*x+y for x, y in zip(logs(F(2)), logs(F(p, 2**a)))]
-        k = 640000000//(17*low)+1
-        assert 17*(k-1)*high <= 640000000 < 17*k*low
+        return tuple(a*x+y for x, y in zip(logs(F(2)), logs(F(p, 2**a))))
+
+    lo, hi = logs(F(2))
+    assert hi < F(347, 500)
+    assert price(1, F(1), F(0)) == F(6447331, 40)
+    assert price(1, hi, 0) < 112000
+    for r in range(1, 101):
+        d = comb(r+3, 3)**2
+        assert (d-2*delta)-(d-1+3*delta) == F(1, 2)
+        assert 2*price(r, hi, 0) < 500*r*d**4
+        for n in (10, 100, 1000):
+            m, M = d*(n+1), (d-delta)*n
+            assert M.denominator == 1 and m-M == d+delta*n
+            assert M*(M-1)/(2*(m-M)) < (d-delta)**2*n/(2*delta)
+
+    ks = {}
+    for p in (3, 7, 11, 19, 43, 103):
+        low, high = log_prime(p)
+        k = 224000//low+1
+        assert (k-1)*high <= 224000 < k*low
         ks[p] = k
-        assert (1+pow(p, 2*k, 8)) % 8 == 2
-    assert ks[19] == 12785818
-    assert 256*33**3 == 32*287496 and 287496 % 19 == 7
-    assert F(-54, 33)+4+F(1, 2) == F(63, 22) and 287496*63 % 19
-    print("first sufficient k:", ks)
+        # The ray 1+i has L=(log 2)/2. Test both sides of its margin.
+        lower, upper = (2*price(1, u, u/2) for u in (lo, hi))
+        j = upper//low+1
+        assert (j-1)*high < lower < upper < j*low
+    assert ks[19] == 76076 and ks[3] == 203894
+    # Two inert places, one of exponent one, and a denominator prime to both.
+    k = 2*price(2, hi, hi/2)//log_prime(7)[0]+1
+    assert k*log_prime(7)[0]+log_prime(3)[0] > 2*price(2, hi, hi/2)
+    assert gcd(5, 3*7) == 1 and 3*7 > 5
+    print("first k for the rounded test:", ks, "100 determinant budgets passed")
+
+
+def denominator_tests(y):
+    # Sort the divided orders independently of their assignment to factors.
+    # Test the lcm product and the actual cleared Taylor coefficients.
+    def den(n, r):
+        return prod(lcm(*range(1, 2*n//a+1)) for a in range(1, 2*r+1))
+
+    for r in (1, 2, 3):
+        for parts in combinations_with_replacement(range(10), 2*r):
+            assert den(sum(parts), r) % prod(lcm(*range(1, 2*j+1)) for j in parts) == 0
+    for r in (1, 2):
+        rows = [a[:40] for a in y]
+        if r == 2:
+            rows = [truncated_product(a, b) for a, b in combinations_with_replacement(rows, 2)]
+        for a, b in product(rows, repeat=2):
+            row = truncated_product(a, [(-1)**j*t for j, t in enumerate(b)])
+            for n, x in enumerate(row):
+                assert (2**(5*n//2)*den(n, r)) % x.denominator == 0
+                assert val(x.denominator, 2) <= 5*n//2
+    print("A  sorted lcm products and 4640 cleared tensor coefficients")
 
 
 def mul(x, y, m):
@@ -363,8 +494,7 @@ def cm_tests(h, y):
     found = []
     for p in (7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79):
         m = p**digits
-        a, b = [residues([x*p**j for j, x in enumerate(row[:2*digits+1])], m)
-                for row in y[:2]]
+        a, b = [scaled_period(row, p, digits) for row in y[:2]]
         for n, f in h.items():
             g = shifted(f, 1728)
             if not g[0] or g[0] % (p*p) or pow(-n, (p-1)//2, p) != p-1:
@@ -416,7 +546,7 @@ def cm_tests(h, y):
                 found.append((p, n, r, t))
     mixed = [e for e in found if e[2]*e[3]]
     print("CM lifts:", len(found), "sign-sensitive:", len(mixed), "sample:", mixed[:2])
-    assert mixed
+    assert (len(found), len(mixed)) == (2580, 1908)
     # Different coefficients at distinct places, one global product.
     u, w = next((u, w) for u, w in combinations(mixed, 2)
                 if u[0] != w[0] and u[1] != w[1] and u[2]*w[3] != u[3]*w[2])
@@ -427,8 +557,7 @@ def cm_tests(h, y):
     # Evaluate product after collecting the X^2,XY,Y^2 coefficients.
     for prime in (p, q):
         mod = prime**digits
-        a, b = [residues([x*prime**j for j, x in enumerate(row[:2*digits+1])], mod)
-                for row in y[:2]]
+        a, b = [scaled_period(row, prime, digits) for row in y[:2]]
         x = (0, z[1]//prime)
         A, B = value(a, x, mod), value(b, x, mod)
         X = mul(B, (A[0], -A[1]), mod)
@@ -443,6 +572,7 @@ def cm_tests(h, y):
         lhs = tuple(sum(col) % mod for col in zip(*terms))
         assert lhs == mul(lin(r, t), lin(c, d), mod) and lhs != (0, 0)
         assert v(lhs[0], prime) >= v(lin(*(u if prime == p else w)[2:])[0], prime)
+    assert (u, w) == ((7, 36, 2, 1), (11, 56, 2, -1))
     print("two-place product (p, |D|, primitive b,c):", u, w)
     for p in (7, 11, 19):
         for a, b, c in product((0, 1, p, p**2, p**3), repeat=3):
@@ -456,14 +586,18 @@ def cm_tests(h, y):
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O to enable exact arithmetic checks")
-    check_periods()
+    scalar = check_periods()
     check_tensor_rank()
     check_cm_elimination()
     check_quaternion_signs()
+    hensel_tests()
+    check_degree_three()
     check_monodromy()
     budgets()
     y = series(132)
+    assert all(f == g[:len(f)] for f, g in zip(scalar, y))
     transport(y)
+    denominator_tests(y)
     pade(y)
     cm_tests(class_polys(360), y)
     print("PASS: G-function finite checks")

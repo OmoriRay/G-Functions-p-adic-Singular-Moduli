@@ -42,55 +42,52 @@
 \author{omoriray}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 27, 2026 (v1.0.0)}
+\date{December 28, 2026 (v2.0.0)}
 \subjclass[2020]{Primary 11G15, 11J61; Secondary 11J91, 11R52}
 \keywords{Singular moduli, $p$-adic approximation, $G$-functions,
 Picard--Fuchs equations, complex multiplication, ternary quadratic forms}
 \begin{document}
 \begin{abstract}
-For primes $p\ge7$ inert in the Gaussian field we prove a logarithmic
-bound for the proximity of every singular modulus to the Legendre
-invariant at $-1+ip^k$ when $(17/64)k\log p>10^7$. The bound persists
-under prime-to-$p$ isogenies. Local conjugation removes a comparison
-constant from the CM eigenline equation. We prove the required
-linear form estimate for sixteen products of $G$-functions by
-constructing polynomial rows and controlling their rank after evaluation.
-A simultaneous version permits different CM roots at different primes.
-For every algebraic non-CM center we also bound full orbit means
-after averaging over order discriminants, uniformly in the prime.
-The nearest term contributes $O_\eps(X^{-1/2+\eps})$ for a fixed center.
-Within each imaginary quadratic field a factorization of the commutator
-norm gives exceptional thresholds one uniformly and strictly above
-one half locally. We identify limits of period elimination,
-logarithmic representations and auxiliary polynomial estimates.
+For $p\equiv3\bmod4$ and $k\log p>224000$, we bound the $p$-adic
+depth of every singular modulus of discriminant $D$ at the Legendre
+invariant of $-1+ip^k$ by $O(1+\log|D|)$. This includes $p=3$.
+The bound extends to fixed nonreal Gaussian directions at sufficient
+scale and to all fixed isogenous targets. Local conjugation and
+a Pad\'e determinant with controlled total derivative order give
+a simultaneous bound for different CM roots at different primes.
+For arbitrary algebraic non-CM centers we retain the closest root
+in averages over discriminants. At good primes the effective
+root-weighted bound is
+$O_\alpha((\log p)/p+X^{-1}\log^2(2X))$.
+In each imaginary quadratic field the number of roots with
+$|D|\le X$ and depth greater than $A\log|D|$ is
+$O(1+\log\log X)$ uniformly in the prime at $A=1$ and for
+fixed local data at every $A>1/2$. Transcendental centers in
+$\Q_{13}$ attain this order for field discriminant $-7$.
 \end{abstract}
 \maketitle
 \tableofcontents
 
 \section{The approximation problems}\label{intro}
-A singular modulus can be very close to an algebraic number even when
-the other members of its orbit are well separated from it. There are
-two ways to retain this single term in a quantitative estimate.
-One can impose structure on the center, or allow a second average
-over the orders. We pursue both, keeping the dependence on the
-rational prime explicit. Section~\ref{transport} constructs the local
-period relation. Section~\ref{pade} proves the numerical estimate
-and applies it. Section~\ref{mean} treats averages and sparsity.
-Section~\ref{limits} examines the obstructions to extending the proofs.
+A single close root can dominate an entire orbit sum.
+Sections~\ref{transport} and~\ref{pade} bound its depth for
+explicit centers using a local period relation.
+Section~\ref{mean} retains it for arbitrary algebraic non-CM
+centers by averaging over orders. Section~\ref{limits} examines
+the limits of both arguments.
 \newpage
 \subsection{Methodology and AI Assistance Disclosure}
 % BEGIN_DISCLOSURE
 omoriray directed the project and is solely responsible for the
 mathematics, exposition and supplementary code. OpenAI Codex assisted
-with mathematical development, drafting, internal adversarial review,
-English preparation, revisions and computational verification.
-The internal review tested hypotheses and limiting cases. It identified
-the zero-parameter exception, a necessary nonvanishing condition
-and a counterexample at an elliptic center. The supplementary code in
-\texttt{scripts/} checks finite instances by exact arithmetic.
-Section~\ref{checks} specifies the samples and their limitations.
-These checks do not establish the infinite statements. The review
-was internal and carries no external referee endorsement.
+with mathematical development, drafting and revising the English
+text, internal review of the proofs and computational verification.
+The review examined the local hypotheses, the height and rank
+estimates and the strict inequalities in the exceptional counts.
+The programs in \texttt{scripts/} use exact arithmetic and rational
+enclosures to check the finite cases described in
+Section~\ref{checks}. These computations do not establish the
+general statements or verify the cited results.
 % END_DISCLOSURE
 
 \subsection{Depth and averaging conventions}
@@ -114,7 +111,7 @@ negative, so $U_v=0$ still bounds the signed sum from above.
 We write $\hw$ for absolute logarithmic Weil height, with local
 weights $[K_v:\Q_v]/[K:\Q]$ over a number field $K$.
 
-Herrero, Menares and Rivera-Letelier \cite[Conjecture~3]{HMR}
+Herrero, Menares and Rivera-Letelier \cite[Conjecture~1.3 in the preprint]{HMR}
 ask for bad approximation at algebraic centers. In the discriminant
 form this asks for depth $O_{\alpha,p}(1+\log N)$, excluding equality.
 Indeed $\log h\sim\frac12\log N$ by the order class number bounds
@@ -132,47 +129,76 @@ Let $i^2=-1$ and put
 The letter $J$ denotes the classical $j$-invariant in Legendre
 coordinates, with elliptic values $0$ and $1728$.
 
+For a nonreal Gaussian integer $\zeta$ with relatively prime
+real and imaginary parts and $t\in\Q^\times$, put
+\[
+ s=\zeta t,\quad \alpha=J(-1+s),\quad
+ H=\hw(t),\quad L=\log|\zeta|.
+\]
+For each prime $p\equiv3\bmod4$ with $k_p=v_p(t)>0$ put
+$\ell_p=k_p\log p$. Inertness gives $v_p(\zeta)=0$.
+All isogenies below are in characteristic zero.
+
 \begin{theorem}\label{A}
-For $p\ge7$, $p\equiv3\bmod4$, let $s=ip^k$ with $k$ a positive
-integer satisfying
+Let $p\equiv3\bmod4$, including $p=3$. For $\zeta=i$, $t=p^k$,
+$k\ge1$, suppose
 \begin{equation}\label{cut}
-                  (17/64) k\log p>10^7 .
+                         k\log p>224000 .
 \end{equation}
-The centers $\alpha=J(-1+s)$ form an infinite non-CM family.
-For either embedding and every singular modulus, including a closest
-root rational over the local field of the center,
+Then $\alpha$ is non-CM and, for either embedding and every
+singular modulus $z$,
 \begin{equation}\label{point}
                   R_p(z;\alpha)\ll_{p,k}1+\log |D_z|.
 \end{equation}
-There is no restriction on the discriminant. The same bound holds
-at each fixed prime-to-$p$ isogenous target, with a constant also
-depending on the isogeny. More generally the conclusion holds for
-$0\ne s\in\Q(i)$ with $\bar s=-s$, $|s|_p<1$ satisfying
-\eqref{margin}, with dependence on $s,p$.
+The same conclusions hold for the above $\zeta,t$ if $k_p>0$
+and $\mathcal E>0$ in \eqref{margin} for $S=\{p\}$, with the
+constant depending on $p,\zeta,t$.
+Each direction gives infinitely many distinct centers.
+The bound extends to every fixed isogenous target, even when
+$p$ divides the degree, with the constant allowed to depend on
+the center, prime and isogeny.
 \end{theorem}
 
-At $p=19$ one such target reduces to $7$, a nonelliptic value.
-The method uses the arithmetic of two distinct arguments of one
-differential system. The conjugate of a nearby CM parameter need
-not be its negative. This distinction allows ramified parameters.
+For instance the direction $1+i$ is allowed. The two arguments
+of the period matrix are $s,\bar s$ at the center. At a nearby
+CM point we only need to compare a parameter with its local
+conjugate. At $p=19$ an explicit target reduces to the
+nonelliptic value $7$.
+
+Let $S$ be a finite nonempty set of such primes with $k_p>0$
+for all $p\in S$. Define
+\begin{align*}
+ r&=|S|,\qquad d_*=\binom{r+3}{3}^2,\qquad
+ \delta=1/10,\qquad h_r=\sum_{a=1}^{2r}1/a,\\
+ a_r&=(5/2+4h_r)\log2+L,\qquad
+ b_r=(4+4h_r+9r)\log2+4L,\\
+ C_r(L)&=(d_*-1)\left(\frac{(d_*-\delta)^2}{2\delta}a_r
+                      +\log2\right)+\delta b_r .
+\end{align*}
+The height margin is
+\begin{equation}\label{margin}
+ \mathcal E=(d_*-2\delta)\sum_{p\in S}\ell_p
+             -(d_*-1+3\delta)H-C_r(L).
+\end{equation}
 
 \begin{theorem}\label{B}
-Let $S$ be a finite nonempty set of primes as in Theorem~\ref{A},
-$r=|S|$, $d_*=\binom{r+3}{3}^2$, $\epsilon=1/(8d_*)$ and
-$C_r=500rd_*^4$. Put $s=i\prod_{p\in S}p^{k_p}$,
-$\ell_p=k_p\log p$ with positive integral $k_p$, $H=\sum_p\ell_p$.
-If
-\begin{equation}\label{manycut}
-             (1-(3d_*-1)\epsilon)H>C_r ,
-\end{equation}
-then $\alpha=J(-1+s)$ is non-CM and
+If $\mathcal E>0$, the center $\alpha$ is non-CM.
+Fix at each prime a target $\alpha_p$ isogenous to $\alpha$,
+allowing the identity. For every $\eta>0$,
 \begin{equation}\label{many}
- \min_{p\in S} R_p(z_p;\alpha)/\ell_p
-       \ll_{S,s}1+\sum_{p\in S}\log|D_{z_p}| .
+ \min_{p\in S}\frac{R_p(z_p;\alpha_p)}{\ell_p}
+ \le \left(\frac{d_*-2\delta}{2\mathcal E}+\eta\right)
+         \sum_{p\in S}\log |D_{z_p}|+O(1).
 \end{equation}
-The roots, their orders and the embeddings of $i$ may be chosen
+The constant depends on the fixed data and $\eta$.
+The roots, their orders and the embeddings may be chosen
 independently at the respective primes.
 \end{theorem}
+
+When $t=\prod_{p\in S}p^{k_p}$, the margin is $H/2-C_r(L)$.
+This uses the sum of the logarithmic scales. The conclusion
+controls a minimum and imposes no separate lower cutoff on
+each $k_p$ beyond positivity.
 
 \subsection{Two estimates with arbitrary non-CM centers}
 Write $\calD(X)$ for all negative order discriminants with $N\le X$,
@@ -195,7 +221,13 @@ These estimates are ineffective. At good primes the following
 root-weighted estimate is effective:
 \begin{equation}\label{weighted}
  \frac{\sum_{D\in\calD(X)}U_p^*(D)}{\sum_{D\in\calD(X)}h(D)}
- \ll_\alpha \frac{\log p}{p}+\frac{\log(2X)}{\sqrt X}.
+ \ll_\alpha \frac{\log p}{p}+\frac{\log^2(2X)}{X}.
+\end{equation}
+For $q=1$ an additional bound for the left side of \eqref{full}
+at good primes is
+\begin{equation}\label{dyadic}
+ \mathbb E_X(U_p^*/h)\ll_{\alpha,\eps}
+          X^\eps\left(\frac{\log p}{p}+\frac1X\right).
 \end{equation}
 At a fixed good supersingular place with an unramified quadratic
 marking the inert prime-to-$p$ conductor part has the asymptotic
@@ -222,13 +254,18 @@ counting at the given embedding, every $A>1/2$ gives
 \[
  \sup_d E_A(p,d;X)\ll_{\alpha,p,A}1+\log\log(3X).
 \]
-At good primes on the inert layer $p\nmid f$ restricted to depths
-at least $m_0\log p$, $m_0\ge1$ integral, the uniform assertion
-holds for $A\ge m_0/(2m_0-1)$ with dependence on $m_0$.
+For the global center at good primes, restrict to orders with
+$p$ inert and $p\nmid f$ and to depths at least $m_0\log p$,
+where $m_0\ge1$ is integral. Then \eqref{endpoint} holds with
+$E_A$ in place of $E_1$ for $A\ge m_0/(2m_0-1)$, with the
+constant also depending on $m_0$.
+For every fixed $A>1/2$ the order of the fixed-prime bound
+is attained along a sequence by transcendental centers in
+$\Q_{13}$ with $d=-7$.
 \end{theorem}
 
 The supremum treats one field at a time. The thresholds are sharp
-for the growth and equal-depth comparisons below. We do not claim
+for the growth and depth comparisons below. We do not claim
 optimality for actual algebraic centers. Exact elliptic CM centers
 are excluded. Section~\ref{elliptic} gives a same-field failure at
 zero. Theorem~\ref{E} states three limits of the methods.
@@ -250,7 +287,7 @@ For the arithmetic theory of $G$-functions see Bombieri \cite{Bombieri}.
 
 \section{Transport and the CM line}\label{transport}
 \subsection{A marked family}
-Fix $p\ge5$ and a supersingular special fiber $e$. A marking
+Fix an odd prime $p$ and a supersingular special fiber $e$. A marking
 identifies the reduction with $e$. Fix an ordering of the nonzero
 two-torsion and a compatible Legendre model, extending the coefficient
 field finitely when needed. Write $\lambda=\lambda_0+s$ where
@@ -493,7 +530,8 @@ over $\Q_p$, before scalar extension to a matrix algebra.
 \end{proof}
 
 \subsection{The Gaussian base and local conjugation}
-Specialize to $\lambda_0=-1$, $p\equiv3\bmod4$, $p\ge7$.
+Specialize to $\lambda_0=-1$, $p\equiv3\bmod4$.
+All the local calculations here use only that two is invertible.
 On $y^2=x^3-x$ the quadratic characters at $x,-x$ cancel, giving
 trace zero. Thus $\pi^2=-p$ and $\pi i=-i\pi$, where $i$ acts by
 $(x,y)\mapsto(-x,iy)$. Use this automorphism directly as the first
@@ -512,8 +550,8 @@ simultaneously sends them to $-i,-\rho$.
 \end{lemma}
 \begin{proof}
 Inertness gives $v_p(b^2+c^2)=2\min(v_p(b),v_p(c))$ with the
-usual infinite valuation at zero. The two finite valuations in
-the sum defining $N$ have opposite parity. If $v_p(N)$ is even,
+usual infinite valuation at zero. When both terms of $N$ are
+nonzero their valuations have opposite parity. If $v_p(N)$ is even,
 $a^2$ dominates and $N/a^2\equiv1\bmod p$. Lifting the square
 root of this unit gives $\rho\in i\Q_p^\times$. If $v_p(N)$
 is odd, $\rho$ generates a ramified quadratic extension disjoint
@@ -521,34 +559,44 @@ from $\Q_p(i)$, and the signs may be specified independently.
 Extend to the normal field and use uniqueness of the local valuation.
 \end{proof}
 
+We record the local estimates separately. For $v_p(x)\ge1$,
+$A(x)$ is a unit and $B(x)$ has strictly dominant term $x/4$
+if $x\ne0$. Both functions have Lipschitz constant at most one
+on this ball. Indeed $A_1=B_1=1/4$ and $A_2=1/8$, $B_2=3/16$
+by \eqref{pf}. For $n\ge3$, $2n<3^{n-1}$, so
+Lemma~\ref{reduction} bounds each higher term and each divided
+difference using $x^n-y^n=(x-y)\sum_{j=0}^{n-1}x^jy^{n-1-j}$.
+
 \begin{lemma}\label{eliminate}
-Let $s\in\Q(i)$, $\bar s=-s$, $k=v_p(s)\ge1$ finite.
-If a CM value $z$ of discriminant $D$ has depth
-$R=R_p(z;J(-1+s))>2k\log p$, there exist $b,c\in\frac12\Z$,
-not both zero, with $b^2+c^2\le N/p$ such that
+Let $s=\zeta t$ as above and $k=k_p\ge1$. Write
+$e_s=v_p(J'(-1+s))$. For a CM value $z$ of discriminant $D$
+with $R=R_p(z;\alpha)>\max(2e_s,e_s+k)\log p$, there exist
+$b,c\in\frac12\Z$, not both zero, with $b^2+c^2\le N/p$ and
 \begin{equation}\label{small}
- |2(b-ic)B(s)A(-s)+2(b+ic)A(s)B(-s)|_p\le \exp(-R/2).
+ |2(b-ic)B(s)A(\bar s)+2(b+ic)A(s)B(\bar s)|_p
+       \le p^{e_s}\exp(-R).
 \end{equation}
 This includes $R=+\infty$.
 \end{lemma}
 \begin{proof}
-The six Legendre parameters over $z$, counted with multiplicity,
-are integral units with unit differences from one, by integrality
-of $z$ and the poles of $J$. Since
+The denominator of $J$ is a unit at $\lambda=-1+s$.
+Direct differentiation gives
 \[
- J(\lambda)-1728=
- 64\frac{(\lambda+1)^2(\lambda-2)^2(2\lambda-1)^2}
- {\lambda^2(1-\lambda)^2},
+ J'(\lambda)=256\frac{(\lambda^2-\lambda+1)^2
+    (\lambda+1)(\lambda-2)(2\lambda-1)}
+    {\lambda^3(\lambda-1)^3}.
 \]
-exactly two reduce to $-1$, the other residue classes being $2,1/2$.
-Factor the numerator of $J(\lambda)-z$ after clearing denominators.
-Its leading coefficient is a unit. At $-1+s$ only these two roots
-contribute. The nearer, $-1+t$, satisfies
+Here $\lambda$ is nonreal in $\Q(i)$, which contains no
+primitive sixth root of unity. Thus $0\le e_s<\infty$.
+After clearing the unit denominator in $J(\lambda)-z$, the
+derivative of the resulting polynomial at $-1+s$ has valuation
+$e_s$ since the extra term has valuation at least $R/\log p$.
+Hensel's lemma over a finite extension gives $J(-1+x)=z$ with
 \[
- m=v_p(t-s)\ge R/(2\log p)>k,\qquad v_p(t)=k.
+ m=v_p(x-s)\ge R/\log p-e_s>k,\qquad v_p(x)=k .
 \]
-Allow $t=s$ in case of equality of invariants. No unramifiedness
-of $t$ has been used.
+Use $x=s$ at equality of invariants. This argument also covers
+three, where the three residues $-1,2,1/2$ coincide.
 
 Specialize the CM generator $(b_D+\sqrt D)/2$, where $b_D$ is
 zero or one according to parity, on this marked model. Good
@@ -563,31 +611,27 @@ Trace pairings give $2a,2pb,2pc\in\Z$. The parity calculation in
 Lemma~\ref{conjugation} forces all three coefficients to be
 $p$-integral, hence half-integral.
 
-For $v_p(x)\ge1$, $A(x)$ is a unit and $B(x)$ has leading term
-$x/4$ strictly dominant when $x\ne0$. Indeed the first derivatives
-at zero are $1/4$ and the higher terms satisfy
-$2n p^{-(n-1)}<1$ for $n\ge2$ by Lemma~\ref{reduction}.
-The same inequality applied to differences of powers gives
-the Lipschitz constant one for both functions. If $b=c=0$,
-invariance under $i$ would force $B(t)=0$, impossible.
-
-In the chosen basis the operator and its invariant column are
+If $b=c=0$, invariance under $i$ would force $B(x)=0$,
+since $A(x)$ is a unit and $\gamma\ne0$. This is impossible.
+By contravariance the operator and its invariant column are
 \[
  \phi^*=\begin{pmatrix}ia&-p(b-ic)\\ b+ic&-ia\end{pmatrix},
- \qquad (1,q(t))^t,\quad q(t)=\gamma B(t)/A(t).
+ \qquad (1,q(x))^t,\quad q(x)=\gamma B(x)/A(x).
 \]
-Indeed the lifted generator acts on the formal logarithm by its
-differential, so the eigenvalue $\rho$ satisfies $\rho^2=-N$.
-The second row gives $(\rho+ia)q(t)=b+ic\ne0$. Apply
-Lemma~\ref{conjugation} in a normal closure also containing $t$.
-The conjugate second row has coefficient $-(\rho+ia)$.
-Cross multiplication cancels this coefficient and $\gamma$, giving
+The lifted generator acts on the formal logarithm by its
+differential. The eigenvalue $\rho$ for $\phi$ satisfies
+$\rho^2=-N$ and the second row gives
+$(\rho+ia)q(x)=b+ic\ne0$. Apply Lemma~\ref{conjugation}
+in a normal closure also containing $x$. The conjugate second
+row has coefficient $-(\rho+ia)$. Cross multiplication cancels
+this coefficient and $\gamma\in\Q_p^\times$, giving
 \begin{equation}\label{cmline}
- (b-ic)B(t)A(t^\sigma)+(b+ic)A(t)B(t^\sigma)=0 .
+ (b-ic)B(x)A(x^\sigma)+(b+ic)A(x)B(x^\sigma)=0 .
 \end{equation}
-We only know $v_p(t^\sigma+s)=m$, since $s^\sigma=-s$.
-Replace the two arguments by $s,-s$ using the Lipschitz estimate,
-then double to obtain \eqref{small}.
+Conjugation commutes with these convergent series by continuity.
+We have $v_p(x^\sigma-\bar s)=m$. Replacing the two arguments
+by $s,\bar s$ costs at most $p^{-m}$ by the Lipschitz bounds
+and integrality. Doubling proves \eqref{small}.
 \end{proof}
 
 \section{A value estimate and its applications}\label{pade}
@@ -596,15 +640,15 @@ Pad\'e approximants to bound linear forms in values of $G$-functions,
 see \cite{Chudnovsky,CC}.
 
 \subsection{Independent continuations}
-Throughout this section the starting parameter is $-1$. Flatten the
-four entries of each of $Y(s),Y(-s)$ in a fixed order. Write $f_r$
-for the column of all monomials of degree exactly $r$ in each set
-separately. Its length is $d_*=\binom{r+3}{3}^2$. In particular
-$f_1$ is the column of sixteen products. We use $s$ also as the
-indeterminate of the differential equation.
+Use the starting parameter $-1$. In the variable $X$ flatten the
+four entries of each of $Y(\zeta X),Y(\bar\zeta X)$ in a fixed
+order. Write $f_r$ for the column of all monomials of degree
+exactly $r$ in each set separately. Its length is
+$d_*=\binom{r+3}{3}^2$. Thus $f_1$ has sixteen entries.
+Evaluation will always be at the single rational argument $t$.
 
 \begin{lemma}\label{monodromy}
-The entries of $f_r$ are independent over $\C(s)$ for every
+The entries of $f_r$ are independent over $\C(X)$ for every
 positive integer $r$.
 \end{lemma}
 \begin{proof}
@@ -625,9 +669,10 @@ interval. Indeed $n c_n^2$ increases for $n\ge1$ by the ratio
 $(2n+1)^2/(4n(n+1))$, so $g$ diverges approaching one.
 Transport both loops along the same path to the interval.
 
-In the $s$-plane the two systems have disjoint finite singular
-sets $\{1,2\}$ and $\{-1,-2\}$. Each pair of based loops acts
-trivially on the other system. Any polynomial identity preserved
+In the $X$-plane the two finite singular sets are
+$\{1,2\}/\zeta$ and $\{1,2\}/\bar\zeta$. They are disjoint,
+since $|\zeta/\bar\zeta|=1$ and $\zeta/\bar\zeta\ne1$. Each pair
+of based loops acts trivially on the other system. Any polynomial identity preserved
 under integer powers of $I+U$, $U^2=0$, persists for $I+tU$
 with complex $t$ by polynomial interpolation. In the basis of
 the two fixed lines these give both elementary shears. They
@@ -647,44 +692,113 @@ of invertible matrices, hence identically. The coefficients vanish
 at every such point.
 \end{proof}
 
-\subsection{Divided differential operators}
-Write $f_r'=G f_r$ and
-$D_0=(s-1)(s-2)(s+1)(s+2)$. The system is obtained by differentiating
-each factor. For $r=1$ this is the tensor system induced by left
-multiplication by $M(-1+s)$ and $-M(-1-s)$ on the two matrix
-spaces. Let $G_j$ represent the $j$th divided derivative of any
-solution, $G_0=I$, and put $V_j=D_0^jG_j$. For a polynomial
-matrix use the maximum row sum of absolute coefficients.
-
-\begin{lemma}\label{sizes}
-The polynomial matrices $V_j$ have degree at most $3j$ and
-$\|V_j\|_1\le2^{8rj}$. Those with $j\le L$ have a common positive
-integer denominator at most $2^{24rL}$. The Taylor coefficients
-of $f_r$ through order $L$ have common denominator at most
-$2^{26rL}$ and absolute values at most $2^{8rL}$. At each prime
-of Theorem~\ref{B} the coefficient of order $l$ has norm at most
-$(2l+2)^{2r}$.
+\subsection{Taylor radii at the Gaussian base}
+\begin{lemma}\label{radius}
+At $\lambda_0=-1$ the common Taylor radii of the entries are
+\begin{equation}\label{radii}
+ R_\infty=1,\qquad R_l=1\ (l\text{ odd}),\qquad R_2=2^{-5/2}.
+\end{equation}
+The weighted product is $2^{-5/2}$ over every number field and
+is unchanged by nonzero algebraic scaling of the variable.
 \end{lemma}
 \begin{proof}
-The degree of $D_0G$ is at most three. Each of the $2r$ differentiated
-factors contributes a linear numerator times the opposite quadratic
-denominator divided by two, giving $\|D_0G\|_1\le200r$.
+Complex analyticity up to the nearest singularity and
+Lemma~\ref{reduction} at odd primes give the lower bounds.
+A common radius greater than one would make $Y'Y^{-1}$ regular
+at $s=1$ since $\det Y=1$, contradicting \eqref{pf}.
+At two, for $f=\sum a_ns^n$ in the first row, \eqref{scalar} gives
+\[
+ a_{n+1}=\frac{3n}{2(n+1)}a_n-
+ \frac{(2n-1)^2}{8n(n+1)}a_{n-1}\qquad(n\ge1).
+\]
+Write $b_n=n!(A_n,B_n)$ and
+$C_n=2^{3\lfloor n/2\rfloor+2(n\bmod2)} b_n$.
+Then $C_0=(1,0)$, $C_1=(1,1)$ and
+\[
+ C_{n+1}=a(n) C_n-(2n-1)^2 C_{n-1},\qquad
+ a(n)=\begin{cases}6n& n\text{ even},\\3n& n\text{ odd}.\end{cases}
+\]
+Modulo two the odd vectors are always $(1,1)$ and even vectors
+alternate between $(1,0)$ and $(0,1)$. Therefore
+\[
+ \max(-v_2(A_n),-v_2(B_n))
+ =3\lfloor n/2\rfloor+2(n\bmod2)+v_2(n!).
+\]
+The ratio $v_2(n!)/n$ tends to one by summing
+$\lfloor n/2^j\rfloor$. The second row is $2d_\lambda f'+\lambda f$
+in the respective columns and cannot reduce the radius.
+Replacing $s$ by $tX$ divides each radius by $|t|_v$, proving
+the last assertion by the product formula.
+\end{proof}
+
+For later use, each coefficient of order $n$ in either row
+has $2$-adic denominator dividing $2^{\lfloor5n/2\rfloor}$.
+Indeed if $e(n)=3\lfloor n/2\rfloor+2(n\bmod2)$,
+then $e(n)+v_2(n!)\le\lfloor5n/2\rfloor$ for $n>0$.
+In the second row the only forward shift is $4(n+1)a_{n+1}$,
+and $e(n+1)-2\le e(n)$. The other terms are integral
+multiples of $a_n,a_{n-1}$.
+
+\subsection{Divided differential operators}
+Write $f_r'=G f_r$ and
+$D_0=d_{-1+\zeta X}d_{-1+\bar\zeta X}$. Differentiate the
+$2r$ factors separately, using $uM(-1+uX)$ on each column
+with $u=\zeta$ or $\bar\zeta$. Let $G_j$ give the $j$th
+divided derivative of an arbitrary solution, $G_0=I$, and
+$V_j=D_0^jG_j$. Use the maximum over rows of the sum of
+complex absolute values of all polynomial coefficients.
+Set $U=|\zeta|\ge1$ and
+\[
+ \mathcal L_r(j)=\prod_{a=1}^{2r}
+ L_0(\lfloor 2j/a\rfloor),\qquad
+ L_0(m)=\operatorname{lcm}(1,\ldots,m),\quad L_0(0)=1.
+\]
+
+\begin{lemma}\label{sizes}
+The matrices $V_j$ have degree at most $3j$ and
+$\|V_j\|_1\le(2^{9r}U^4)^j$. For $0\le j\le l$,
+$2^{4l}\mathcal L_r(l)$ clears all their denominators over
+$\Z[i]$. For the Taylor coefficients of $f_r$ through order $l$,
+a common denominator is
+$2^{\lfloor5l/2\rfloor}\mathcal L_r(l)$. After this clearing
+the complex coefficient bound is $\exp(a_r l+o(l))$.
+At each prime in $S$ the original coefficient of order $l$
+has norm at most $(2l+2)^{2r}$.
+\end{lemma}
+\begin{proof}
+We have $\|D_0\|_1\le36U^4$, $\|D_0'\|_1\le144U^4$.
+In $D_0G$ each factor contributes a linear matrix numerator
+of row norm at most $2U^2$ including the chain rule and the
+half, times the opposite quadratic of norm at most $6U^2$.
+Thus $\|D_0G\|_1\le24rU^4$ and the degree is at most three.
 The recurrence
 \[
  (j+1)V_{j+1}=D_0 V_j'-jD_0'V_j+V_jD_0G
 \]
-proves the degree bound and the norm estimate since
-$\|D_0\|_1=10$, $\|D_0'\|_1\le40$ and
-$70j+200r\le 2^{8r}(j+1)$. For denominators use the divided
-Leibniz rule at a variable starting point on each factor.
-There are no factorial losses. Each factor of order $a$ needs
-$d_{-1\pm s}^a$, supplied by $D_0^j$ in the product, and
-$4^{2a}L(2a)$. Using $a\le L$ independently gives
-$4^{4rL}L(2L)^{2r}\le2^{24rL}$. This argument applies to arbitrary
-initial matrix entries, hence to the matrix on monomials by
-coefficient comparison. At zero use $D_0(0)=4$ and the zero-one
-entries of $f_r(0)$. The local estimate follows directly from
-Lemma~\ref{reduction} by ultrametric multiplication.
+proves both bounds by induction using
+$252j+24r\le2^{9r}(j+1)$.
+
+Apply the divided Leibniz rule at a variable ordinary starting
+point with indeterminate initial matrices. For orders $n_i$
+summing to $j$, Lemma~\ref{reduction} costs powers of the two
+quadratics supplied by $D_0^j$, a power $2^{4j}$ and
+$\prod_i L_0(2n_i)$. In descending order $n_a\le j/a$, so
+the last product divides $\mathcal L_r(l)$. Comparing coefficients
+in the initial matrices proves the assertion on the full monomial
+space. For Taylor coefficients at zero the quadratic denominators
+are powers of two. Use the preceding sharp bound at two on each
+factor and the same least common multiples at odd primes.
+The ultrametric inequality and Lemma~\ref{reduction} give the
+local assertion, including factors of order zero.
+
+Finally $\log L_0(m)\le(2m+O(\log^2(2m)))\log2$ for $m\ge1$.
+Use $L_0(2n)\mid L_0(n)\binom{2n}n$ as before, multiplying
+also by $2n+1$ for an odd upper limit, and sum over successive
+halvings. Hence $\log\mathcal L_r(l)\le4h_r l\log2+o(l)$
+for fixed $r$. The common complex radius is at least $1/U$,
+so the maximum through order $l$ before clearing is at most
+$\exp(Ll+o(l))$ by Cauchy's estimate on every smaller circle.
+Combining gives $a_r$ as stated.
 \end{proof}
 
 For a polynomial row $P$ of degree at most $n$ let $P_0=P$,
@@ -696,15 +810,16 @@ $(j+1)P_{j+1}=P_j'+P_jG$. Then $P_j f_r=(P f_r)^{(j)}/j!$ and
 
 \begin{lemma}[Exterior-product argument]\label{exterior}
 Let $P\ne0$, $\ord_0(Pf_r)\ge M$, and let $u$ be the rank of all
-$P_j$ over $\C(s)$. Then
+$P_j$ over $\C(X)$. Then
 \begin{equation}\label{zero}
                    M-u+1\le un+3u(u-1)/2 .
 \end{equation}
-When $u=d_*$ and $M=(d_*-\delta)n$, at every $s_0\ne0$ with
-$D_0(s_0)\ne0$ the rows $Q_j(s_0)$ span the full row space for
-\[
- 0\le j\le J_*=\delta n+3d_*(d_*-1)/2+2d_*-2 .
-\]
+When $u=d_*$ and $M=(d_*-\delta)n$, at every $t\ne0$ with
+$D_0(t)\ne0$ there is a basis of rows $Q_{j_i}(t)$ with
+\begin{equation}\label{indexsum}
+ 0\le j_i\le\delta n+O_r(1),\qquad
+ \sum_{i=1}^{d_*} j_i\le\delta n+O_r(1).
+\end{equation}
 \end{lemma}
 \begin{proof}
 The first dependence closes the preceding row space under
@@ -727,125 +842,193 @@ minor is nonzero and has degree at most the right side of
 
 In full rank the first determinant therefore has at most
 $\delta n+3d_*(d_*-1)/2+d_*-1$ zeros left, counted with
-multiplicity, away from zero. Let $b_*$ be its order at $s_0$.
+multiplicity, away from zero. Let $b_*$ be its order at $t$.
 Multiply the rows there by a local invertible solution matrix
 and remove the unit factors $D_0^j$. Differentiate the determinant
-$b_*$ times. A nonzero summand uses only rows of indices up to
-$d_*-1+b_*$ since $(P_j Z)'=(j+1)P_{j+1}Z$. Undoing the unit
-factors and the common matrix proves the assertion.
+$b_*$ times. A nonzero summand differentiates row $i$ exactly
+$k_i$ times with $\sum k_i=b_*$, numbering from zero.
+Since $(P_i Z)'=(i+1)P_{i+1}Z$, the resulting indices are
+$i+k_i$ and sum to $d_*(d_*-1)/2+b_*$. Undoing the units
+and the common matrix proves \eqref{indexsum}.
 \end{proof}
 
-\subsection{The numerical inequality}
+\subsection{One determinant at several primes}
+In the rest of this section abbreviate $d_*$ to $d$, independently
+of the fundamental discriminant notation. Use
+$\|b\|_\infty=\max_i|b_i|$ for constant rows.
+
 \begin{lemma}[Pad\'e estimate]\label{value}
-For $p$ as in Theorem~\ref{A} and $s\in\Q(i)$ assume explicitly
-$0<|s|_p<1$. Put $\ell=-\log|s|_p$, $H=\hw(s)$,
-$\delta=1/64$. If
-\begin{equation}\label{margin}
- \mathcal E=(16-2\delta)\ell-15(1+3\delta)H-10^7>0 ,
-\end{equation}
-every nonzero Gaussian integer row $b$ of length sixteen satisfies
+Assume the data of Theorem~\ref{B}, including $t\ne0$ and
+$\mathcal E>0$. For each $\epsilon>0$ and each nonzero
+$b\in\Z[i]^d$,
 \begin{equation}\label{linear}
-       -\log|bf_1(s)|_p\ll_{s,p}1+\log\|b\|_\infty,
-       \qquad \|b\|_\infty=\max_j|b_j| .
+ \min_{p\in S}\frac{-\log|b f_r(t)|_p}{\ell_p}
+ \le\left(\frac{d-2\delta}{\mathcal E}+\epsilon\right)
+       \log\|b\|_\infty+O_\epsilon(1).
 \end{equation}
+All other parameters are fixed. We interpret the negative
+logarithm of zero as $+\infty$.
 \end{lemma}
 \begin{proof}
-The exclusion of zero matters. At zero the coordinate containing
-$B(0)A(0)$ vanishes. Take $n$ a sufficiently large multiple of
-128 and $M=(16-\delta)n$. To make $P f_1$ vanish through degree
-$M-1$ impose $M$ rational linear conditions on $m=16(n+1)$
-coefficients. Lemma~\ref{sizes} gives an integral matrix of entry
-bound $2^{34M}$ after common clearing. Put
+Take $n$ a sufficiently large multiple of ten,
+$M=(d-\delta)n$, $m=d(n+1)$. On the $m$ coefficients of a
+row $P$ of degree at most $n$ impose the first $M$ vanishing
+conditions on $P f_r$. Clear condition $l$, $0\le l<M$, by
+the Taylor denominator through $l$ in Lemma~\ref{sizes}.
+Let $T_l\ge1$ be the maximum of one and the absolute entries
+of this integral row. Then $\log T_l\le a_r l+o(l)$.
+Choose
 \[
- B_0=1+\left\lceil(3m\,2^{34M})^{M/(m-M)}\right\rceil .
+ B_0=1+\left\lceil
+    \left(\prod_{l=0}^{M-1} (5mT_l)\right)^{1/(m-M)}
+             \right\rceil .
 \]
-The integral box $[0,B_0]^m$ has more points than the at most
-$(3m 2^{34M} B_0)^M$ possible images. A difference gives $P\ne0$
-with $\|P\|_1\le m B_0$. Since $M/(m-M)<1024$ we have
-$\log\|P\|_1\le4\cdot10^5 n$ for large $n$.
+Take each real and imaginary coordinate in $\{0,\ldots,B_0\}$.
+The $l$th image has at most $(5mT_l B_0)^2$ possibilities since
+its modulus is at most $\sqrt2 mT_l B_0$. The product is less
+than $(B_0+1)^{2m}$. A difference of two preimages gives
+$P\ne0$, $\ord_0(P f_r)\ge M$, with
+\begin{equation}\label{box}
+ \log\|P\|_1\le\log(\sqrt2 mB_0)
+ \le\frac{(d-\delta)^2}{2\delta}a_r n+o(n).
+\end{equation}
+Here $\sum_{l<M}l=M(M-1)/2$ and $m-M=\delta n+d$.
+Using a single worst coefficient for every condition would
+lose the factor $1/2$.
 
-By \eqref{zero} any rank at most fifteen is impossible for large
-$n$. The determinant of $Q_0,\ldots,Q_{15}$ has degree at most
-$16n+360$ and order at least $M-15$ at zero. At the specified
-nonzero $s$ it loses at most $\delta n+375$ orders, and $D_0(s)$
-is a unit. Lemma~\ref{exterior} gives rank sixteen through
-$J_*=\delta n+390$. Complete $b$ with fifteen such rows at $s$.
-Multiply those polynomial rows by the common denominator in
-Lemma~\ref{sizes}, calling the resulting integral rows $W_j$.
-By \eqref{rows}, using $2^n$ for the binomial coefficients,
-\begin{align*}
- \log\|W_j\|_1\le{}&\log(16(n+1)B_0)+n\log2+\log(J_*+1)\\
- &+32J_*\log2 .
-\end{align*}
-Here $10^l 2^{8(j-l)}\le2^{8j}$. The limiting upper bound for
-$15\max_j\log\|W_j\|_1/n$ is
-$15(34\cdot16\cdot1024+1+32\delta)\log2<10^7$.
-This is an asymptotic estimate in $n$.
+By \eqref{zero} rank at most $d-1$ is impossible for large $n$.
+Since $D_0(t)$ is a unit at every $p\in S$, \eqref{indexsum}
+gives a basis over $\Q(i)$ independent of the local embeddings.
+Express $b$ in it and omit a row with nonzero coefficient.
+Write $I$ for the remaining $d-1$ indices and $J_*=\max I$.
+Both $J_*$ and $\sum_{j\in I}j$ are at most $\delta n+O_r(1)$.
+In particular, the sum incurs this cost only once.
 
-Write $s=a/c$ in coprime Gaussian integers using nearest-lattice
-division. Inertness gives $|c|_p=1$, and
-$H=\log\max(|a|,|c|)$ by primitivity. Multiply only the fifteen
-supplementary rows $W_j(s)$ by $c^{n+3J_*}$. Leave the given
-row $b$ unchanged. Their determinant $\Delta$ is a nonzero
-Gaussian integer. If $v_p(\Delta)=l$, both integral coordinates
-are divisible by $p^l$, hence $|\Delta|\ge p^l$.
-
-In the identity matrix replace the column indexed by $A(s)A(-s)$
-by $f_1(s)$ and multiply the determinant matrix on the right by
-this new matrix. Its determinant is a local unit by the estimates
-in Lemma~\ref{eliminate}. Expand down the replaced column. All
-cofactors are integral locally. The divided derivative of order
-$j$ of $Pf_1$ begins in order at least $M-j$ and its binomial
-coefficients are integral. For $l\ge M$ the coefficient before
-differentiation is bounded locally by $4(l+1)^2$, and
-$\sup_{l\ge M}(l+1)^2p^{-(l-M)}\ll_p(M+1)^2$. Consequently
+Clear each $Q_j$ separately, writing
+$W_j=2^{4j}\mathcal L_r(j)Q_j$. By \eqref{rows},
+$\|P^{(l)}/l!\|_1\le2^n\|P\|_1$ and
+$36^l 2^{9r(j-l)}\le2^{9rj}$. Thus
+\[
+ \log\|W_j\|_1
+ \le \log\|P\|_1+n\log2+j b_r+o(n)
+\]
+uniformly for $j\le J_*$, since the extra factor $j+1$ and
+the least common multiple errors have logarithm $O_r(\log^2(2n))$.
+Write $t=a/c$ in lowest terms with $c>0$, so
+$H=\log\max(|a|,c)$ and $p\nmid c$ for $p\in S$.
+The determinant $\Delta$ of $b$ and the $d-1$ rows
+$c^{n+3j}W_j(t)$, $j\in I$, is a nonzero Gaussian integer.
+Their total degree bound is $(d-1+3\delta)n+O_r(1)$.
+At an inert prime $p^{v_p(\Delta)}$ divides both integer
+coordinates. Multiplying these divisibilities at distinct primes
+and applying \eqref{box} gives
 \begin{align}
- \min\{-\log|bf_1(s)|_p,(M-J_*)\ell-O_p(\log n)\}
- &\le -\log|\Delta|_p \notag\\
- &\le \log(16!)+\log\|b\|_\infty \notag\\
- &\quad +15\big((n+3J_*)H+\max_j\log\|W_j\|_1\big).
+ \sum_{p\in S}-\log|\Delta|_p
+ &\le \log|\Delta|\notag\\
+ &\le\log\|b\|_\infty+
+       \big((d-1+3\delta)H+C_r(L)\big)n+o(n).
  \label{detbound}
 \end{align}
-Choose the next multiple of 128 above both a fixed lower bound
-and $2\log\|b\|_\infty/\mathcal E$. The fixed lower bound absorbs
-the additive constants and the logarithmic error into less than
-$\mathcal E n/2$. The second alternative on the left strictly
-exceeds the upper bound. The first therefore gives \eqref{linear}.
+The constant $\log(d!)$ is absorbed here. All errors are
+independent of $b$ and of the omitted row.
+
+At each place replace the column of the identity indexed by
+$A(s)^r A(\bar s)^r$ by $f_r(t)$ and multiply the determinant
+matrix on the right by the result. The multiplier has unit
+determinant by the local estimates before Lemma~\ref{eliminate}.
+Expand down the replaced column. All cofactors are integral.
+In the supplementary entries the factors clearing the rows are
+integral and $P_j f_r=(P f_r)^{(j)}/j!$. Before differentiation,
+the coefficient of order $l\ge M$ in $P f_r$ has local norm
+at most $(2l+2)^{2r}$. Divided differentiation introduces
+integral binomial coefficients. Since
+\[
+ \sup_{l\ge M}(2l+2)^{2r}p^{-(l-M)}
+       \ll_r (M+1)^{2r},
+\]
+we obtain for a fixed $C>0$ and large $n$
+\begin{equation}\label{joint}
+ \sum_{p\in S}\min\{-\log|b f_r(t)|_p,
+             (M-J_*)\ell_p-C\log n\}
+       \le\sum_{p\in S}-\log|\Delta|_p .
+\end{equation}
+
+Fix $\xi>0$ and round
+$(1+\xi)\log\|b\|_\infty/\mathcal E$ up to a multiple of ten,
+subject to a sufficiently large fixed minimum. If all terms
+used the truncation, \eqref{detbound}--\eqref{joint} would give
+$\mathcal E n\le\log\|b\|_\infty+o(n)$, impossible.
+To get the stated coefficient, one may replace $J_*$ throughout
+the local lower bound by the larger integer
+$\lfloor\delta n\rfloor+O_r(1)$ from \eqref{indexsum}.
+Then at least one actual term divided by $\ell_p$ is at most
+$(d-2\delta)n+O_r(1)$. Take $\xi$ small enough for
+\eqref{linear}. At $t=0$ the argument fails and coordinates
+containing $B(0)$ vanish.
 \end{proof}
 
-\subsection{Pointwise conclusion}
+\subsection{From the determinant to CM roots}
+\begin{proof}[Proof of Theorem~\ref{B} at the source]
+A depth below or equal to the cutoff in Lemma~\ref{eliminate}
+already suffices. Otherwise take the product of its doubled
+bilinear forms, one per prime, in the same two sets of four
+indeterminates. Use the preimage in $\Z[i]$ of the local
+coefficients for each chosen embedding. The product is nonzero
+since each factor is nonzero and the polynomial ring is a domain.
+Its bidegree is $(r,r)$, so it gives a row $b$ on $f_r$.
+Multiplication of coefficient sums gives
+\[
+ \log\|b\|_\infty\le r\log4+\tfrac12\sum_{p\in S}\log|D_{z_p}|.
+\]
+At each $p$ all the other factors are integral, whence
+$-\log|b f_r(t)|_p\ge R_p(z_p;\alpha)-e_s\log p$,
+with $e_s$ taken at $p$. Lemma~\ref{value} proves \eqref{many}
+by taking $\epsilon=2\eta$. If $\alpha$ were CM, taking its own
+image at each place would give infinity on the left.
+This also proves non-CM when no individual prime meets the
+one-place height test.
+\end{proof}
+
+\begin{proof}[Isogenous targets in Theorem~\ref{B}]
+It suffices to return along a fixed chain of prime degree
+isogenies, obtained by filtering the kernel. All intermediate
+centers are non-CM by invariance of the rational endomorphism
+algebra, and integral locally by monicity and integrality of
+the classical modular polynomials. For one step from $\alpha$
+to $\beta$ of prime degree $l$, the symmetric polynomial
+$\Phi_l(X,\beta)$ has simple root $\alpha$. Indeed distinct
+cyclic kernels from $\beta$ with the same target would give
+by dual composition a degree $l^2$ endomorphism, necessarily
+$\pm[l]$. Cancellation up to isogeny identifies the maps up
+to sign and hence the kernels. This uses characteristic zero
+even if $l=p$.
+
+Let $e=v_p(\partial_X\Phi_l(\alpha,\beta))<\infty$.
+For a singular modulus $z$ with $v_p(z-\beta)>2e$,
+$\Phi_l(\alpha,z)$ has valuation at least $v_p(z-\beta)$
+and the derivative retains valuation $e$. Hensel gives a root
+$z'$ of $\Phi_l(X,z)$ with
+\[
+ R_p(z';\alpha)\ge R_p(z;\beta)-e\log p .
+\]
+It is CM in the same field. Conjugating by the isogeny and its
+dual embeds each order multiplied by $l$ in the other, hence
+$|D_{z'}|\le l^2|D_z|$. Return at each place separately.
+Each step costs an additive constant in depth and log size,
+and a shallow step bounds the original depth there by a constant.
+This proves \eqref{many} with its original leading coefficient.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{A}]
-For $s=ip^k$ we have $\ell=H=k\log p$. The coefficient left over
-in \eqref{margin} is $1-47\delta=17/64$. For any allowed pure
-imaginary parameter the depth is already bounded if $R\le2\ell$.
-Otherwise \eqref{small} supplies a nonzero row on two distinct
-coordinates of $f_1$, with Gaussian integer coefficients of
-absolute value at most $2\sqrt{N/p}$. Lemma~\ref{value} bounds
-$R/2$ by $O_{s,p}(1+\log N)$. An equality $z=\alpha$ would force
-an exact zero of this row, also impossible. This proves the
-non-CM assertion even for the more general parameters.
-
-For $s=iB$ with odd integer $B>1$ there is another check.
-The norm $1+B^2$ of $1-s$ has valuation one at two and an odd
-prime divisor. At a prime ideal of odd residue characteristic
-dividing $1-s$, the denominator of $J(-1+s)$ vanishes modulo
-the ideal while the numerator is a unit. A singular modulus
-is integral. Infinitude follows since a nonconstant rational
-function has finite fibers.
-
-For a fixed isogeny of degree $l$ prime to $p$, return a nearby
-CM curve from the target along the lifted dual kernel. Theorem I
-of \cite{comp} gives depth at the source at least the original
-depth minus a fixed constant. In detail, beyond a fixed depth one
-chooses a matching marked lift by Hensel's lemma at the fixed
-nonelliptic characteristic-zero target. The finite etale kernel
-lifts uniquely on common truncations. Quotienting preserves their
-agreement, and passage to the coarse invariant cannot decrease it.
-Shallow roots cost only a constant. Conjugating endomorphisms by
-the isogeny and its dual gives inclusions of each order multiplied
-by $l$ into the other in the same quadratic field. The returning
-discriminant has size at most $l^2N$. Isogeny preserves the
-non-CM property. Applying \eqref{point} at the source finishes.
+For $r=1$, $h_1=3/2$ and
+$C_1(0)=(6447331/40)\log2<112000$, using
+$\log2<347/500$ by the series for $2\operatorname{arctanh}(1/3)$.
+For $t=p^k$ the margin is $k\log p/2-C_1(L)$, positive under
+\eqref{cut} when $\zeta=i$ and eventually positive on every
+fixed direction. Theorem~\ref{B} gives the result.
+Infinitude follows from the finite fibers of $J$.
+The least $k$ satisfying the sufficient condition \eqref{cut}
+is $203894$ at $p=3$ and $76076$ at $p=19$.
 \end{proof}
 
 For an explicit target translate the root $1$ to zero. The equation
@@ -855,62 +1038,14 @@ with coefficients $a'=-2a$, $b'=a^2-4b=(1-s)^2$. Its invariant is
 \begin{equation}\label{target}
  \alpha'=\frac{256(a'^2-3b')^3}{b'^2(a'^2-4b')}.
 \end{equation}
-At zero this equals $287496\equiv7\bmod19$, and the derivative
-is $287496\cdot63/22$, a 19-adic unit. Thus the conjugate targets
+On the ray $s=ip^k$ with $p=19$, the value at zero is
+$287496\equiv7\bmod19$, and the derivative is
+$287496\cdot63/22$, a 19-adic unit. Thus the conjugate targets
 are distinct. At the source the involution in the $-1$ disc is
 $\lambda\mapsto1/\lambda$, while $(-1+s)(-1-s)=1-s^2\ne1$.
 These centers have local degree two. Inert layer-zero roots already
 lie in that unramified quadratic field, so exclusion by local
 degree alone would leave just such roots untreated.
-
-\subsection{One determinant at several primes}
-\begin{proof}[Proof of Theorem~\ref{B}]
-The odd integer argument above proves non-CM. Use $f_r$ and write
-$d=d_*$ temporarily. Take $n$ a multiple of $8d$,
-$M=(d-\epsilon)n$, $m=d(n+1)$. Lemmas~\ref{monodromy}
-and \ref{sizes} give the same box construction with matrix entry
-bound $2^{34rM}$ and $M/(m-M)<d/\epsilon$. Lemma~\ref{exterior}
-forces full rank for large $n$ and we can use
-$J_*=\epsilon n+3d(d-1)/2+2d$. For every nonzero Gaussian
-integer row $b$ choose its completion once over $\Q(i)$ at the
-single algebraic number $s$. This choice works under every local
-embedding. With the same denominator clearance as before,
-\[
- \limsup_n \frac{(d-1)\max_{j\le J_*}\log\|W_j\|_1}{n}
- \le (d-1)(34rd^2/\epsilon+1+32r\epsilon)\log2<C_r .
-\]
-Indeed $1/\epsilon=8d$ and $d\ge16$. The choice of $s$ has no
-denominator. At every place $A(s)^rA(-s)^r$ is a unit. In the
-tail estimate use $(2l+2)^{2r}$ instead of $4(l+1)^2$.
-Distinct inert prime powers dividing the same determinant divide
-both its integer coordinates simultaneously. Thus
-\begin{align}
- &\sum_{p\in S}\min\{-\log|bf_r(s)|_p,
-                   (M-J_*)\ell_p-O_{S,r}(\log n)\}\notag\\
- &\hspace{12mm}\le\log(d!)+\log\|b\|_\infty
-                 +(d-1)(n+3J_*)H+C_r n .\label{joint}
-\end{align}
-
-If one depth is at most $2\ell_p$ we are done. Otherwise form
-the product of the doubled bilinear forms in \eqref{small}, one
-per place, in the same two sets of four indeterminates. Each
-factor is written in $\Z[i]$ using the chosen embedding at its
-own place. The polynomial ring is a domain, so its coefficient
-row $b$ is nonzero, and multiplication of coefficient sums gives
-\[
- \log\|b\|_\infty\le r\log4+\tfrac12\sum_p\log|D_{z_p}|.
-\]
-At $p$ the other factors are integral, giving
-$-\log|bf_r(s)|_p\ge R_p(z_p;\alpha)/2$.
-If all minima in \eqref{joint} used the truncation, the difference
-of the leading slopes would be
-$(1-(3d-1)\epsilon)H-C_r>0$. Choose $n$ on a sufficiently large
-fixed multiple scale of $1+\log\|b\|_\infty$, rounding up as
-before. At least one actual term must then be strictly below
-its truncation. Dividing there by $\ell_p$ proves \eqref{many}.
-This argument gives neither a maximum bound nor an untruncated
-sum bound.
-\end{proof}
 
 \section{Full orbit averages and exceptional roots}\label{mean}
 \subsection{The cost of one root}
@@ -918,7 +1053,14 @@ For the rest of this section fix $\alpha$ as in Theorem~\ref{C}
 unless a local center is specified. Let $g$ be its primitive
 integral minimal polynomial with positive leading coefficient,
 $n_F=[F:\Q]$, and $n_v=[F_v:\Q_p]$ for $v\mid p$.
-Theorem I of \cite{comp} and its reduced-form estimate give
+We spell out the budget of \cite[Theorem~I]{comp}.
+For the leading coefficient $a$ of $g$, primitivity and
+multiplicativity of the finite Gauss norms give
+$\log a=\sum_{v\ {\rm finite}} n_v\log^+|\alpha|_v$.
+Since the class polynomial is monic integral,
+$U_v=-\log|H_D(\alpha)|_v+h\log^+|\alpha|_v$.
+The product formula, followed by the complex triangle inequality
+on the resultant, gives
 \begin{align}
  \bud_D&=\log|\Res(g,H_D)|=\sum_{v\ {\rm finite}}n_v U_v ,
  \label{budget}\\
@@ -927,8 +1069,14 @@ Theorem I of \cite{comp} and its reduced-form estimate give
 \end{align}
 Here the sum takes one reduced primitive positive form per class,
 so $A\le\sqrt{N/3}$ and $h\le\sqrt{N/3}W_D$. In \eqref{budget}
-the leading coefficient accounts exactly for the nonintegral
-places of $\alpha$. In particular $T_p^*\le\bud_D$ without any
+there is no cancellation from nonintegral places.
+For \eqref{cost} the Fourier parameter satisfies
+$|q|=\exp(-\pi\sqrt N/A)<1/200$ and $|qj|\le100$.
+Indeed for $x=1/200$ use
+$|E_4|\le1+240x(1+4x+x^2)/(1-x)^5$ and bound the reciprocal
+Euler product by $\exp(24x/(1-x)^2)$. Thus
+$|\sigma\alpha-z|\le200\max(1,|\sigma\alpha|)/|q|$
+at every complex embedding. In particular $T_p^*\le\bud_D$ without any
 hypothesis on local degrees.
 
 \begin{lemma}\label{forms}
@@ -942,11 +1090,12 @@ and $C$ is determined. For odd prime $l$ let $v=v_l(D)$.
 The number of roots modulo $l^a$ equals $l^{\lfloor a/2\rfloor}$
 for $a\le v$. For $a>v$ it vanishes if $v$ is odd and is at most
 $2l^{v/2}$ otherwise, by removing a square and lifting unit roots.
-At two the latter coefficient two can be replaced by four. For
-two odd roots the sum or difference has valuation one, so comparison
-with a fixed root gives one of two signs modulo $2^{a-1}$.
-This bounds the entire two-factor by an absolute constant even
-with the additional modulus four.
+At two replace the unit root bound by four. For two odd roots
+one of their sum and difference has valuation one, so a fixed
+root determines the others up to sign modulo $2^{a-1}$.
+For $2^a\Vert A$ the number of choices modulo $2^{a+2}$ is
+at most $4\cdot 2^{(a+2)/2}$ in all cases. Its sum with
+weight $2^{-a}$ is bounded absolutely.
 
 Take $\sigma=1+1/\log N$, $x=l^{-\sigma}$ and $y=lx^2\le x$.
 For $v=2b$ the nonconstant local sum weighted by $l^{-a\sigma}$
@@ -965,10 +1114,14 @@ Integral comparison gives the claim via \eqref{cost}.
 \subsection{Equal weight for each discriminant}
 \begin{proof}[Proof of \eqref{first} and \eqref{full}]
 There are $X/2+O(1)$ orders since $N\equiv0,3\bmod4$.
-The uniform exceptional-root proposition in \cite[Section~5]{comp}
-bounds the number of distinct roots with $R_p>2\log N$ through
-$X$ by $O_\alpha(1+\log\log(3X))$. Taking the union over at most
-$n_F$ places gives the same bound for exceptional discriminants.
+At each place, two distinct exceptional roots with
+$R_p>10\log N$, ordered by $N_1\le N_2$, satisfy
+$10\log N_1<4\log(N_1N_2)$ by ultrametricity and
+\cite[Theorem~C]{comp}, including at two and three.
+Thus $\log N_2>(3/2)\log N_1$, giving
+$O_\alpha(1+\log\log(3X))$ exceptional discriminants
+even after the union over places. This argument counts roots
+across fields and uses no field-by-field summation.
 Siegel's lower bound for orders as used in \cite{comp} gives
 $h\gg_\eta N^{1/2-\eta}$ for every $\eta>0$, ineffectively.
 Lemma~\ref{forms} gives $\bud_D/h\ll_{\alpha,\eta}N^{2\eta}$.
@@ -984,7 +1137,8 @@ small compared to $\eps/q$. At the summability boundary a
 logarithm is absorbed by $X^\eps$. This proves \eqref{first}.
 
 For any closest root $z_0$, ultrametricity gives
-$R_p(z;\alpha)\le v_p(z-z_0)\log p$ for $z\ne z_0$.
+$R_p(z;\alpha)^+\le v_p(z-z_0)\log p$ for $z\ne z_0$,
+since the roots are integral. This includes ties.
 Theorem E of \cite{comp} bounds the corresponding logarithmic
 derivative cost $\log p\,v_p(H_D'(z_0))/h$. Thus
 \begin{equation}\label{truncated}
@@ -1055,53 +1209,76 @@ The interiors are disjoint within that coset and lie in a ball of
 radius $(1+j)\sqrt Y$. Summing over cosets cancels the sublattice
 index against its covolume. Apply the area or volume bound to
 a basis of the intersection lattice. This proves \eqref{slice}.
+The same proof at $m=1$ counts all primitive directions in $V$
+up to sign, without a differential restriction.
 \end{proof}
 
 \subsection{Equal weight for each root}
+The lattice bound controls the number of roots up to a chosen
+depth. We use the resultant to pay for the few deeper roots.
 \begin{proof}[Proof of \eqref{weighted}]
-First truncate each positive depth at $2\log N$. At good places
-the effective exceptional count follows from the uniform separation
-argument of \cite[Section~5]{comp}. More explicitly, two distinct
-inert layer-zero roots of common depth at least $m\log p$ have
-$N_1N_2\ge p^{2m-1}$ by \eqref{divides} and the bound
-$\nrd[x,y]\le N_1N_2/4$. Commuting primitive directions coincide.
-For two exceptions, writing $L_i=\log N_i$ in increasing order,
-the smaller depth level $m$ gives $L_2>3L_1-\log p$. Equal depths
-are impossible since then $L_1+L_2<m\log p$. Among $L_i<\log p$
-two such roots would have $2m-1<2$, so at most one can have
-level greater than one. Above that interval $L_i$ at least doubles.
-The ordinary and ramified cases below add at most one exception
-per place. By Lemma~\ref{forms} all excess together is
-\[
- O_\alpha\big(\sqrt X\log^2(2X)(1+\log\log(3X))\big)=O_\alpha(X).
-\]
-
-For $p>X^2$ every positive inert layer-zero depth already exceeds
-the truncation, so the same argument pays its full cost. Otherwise
-sum \eqref{slice} through $\lceil2\log X/\log p\rceil$ and multiply
-by $\log p$. The geometric sums give at most a constant times
-\begin{equation}\label{sums}
-        \log(2X)+X\log p/\sqrt p+X^{3/2}\log p/p .
+At each place truncate positive depths at $10\log N$.
+The preceding all-field growth argument gives the stronger
+weighted excess bound
+\begin{equation}\label{excess}
+ \sum_{D\in\calD(X)}\sum_{H_D(z)=0}(R_p(z;\alpha)-10\log N)^+
+          \ll_\alpha \sqrt X\log^2(2X).
 \end{equation}
+Indeed the largest exceptional root by size costs at most this
+by Lemma~\ref{forms}. All the others have $N<X^{2/3}$, so the
+factor $1+\log\log(3X)$ on their combined bound is absorbed.
+The constants here are effective.
+
+For $p>X^{10}$ every positive inert layer-zero depth exceeds
+the cutoff, so the same proof pays its full cost. Otherwise sum
+\eqref{slice} through $\lceil10\log X/\log p\rceil$ and multiply
+by $\log p$. The geometric sums give
+\begin{equation}\label{sums}
+ \ll \log(2X)+X\log p/\sqrt p+X^{3/2}\log p/p .
+\end{equation}
+The middle term is absorbed by the last for $p\le X$, and
+is $O(\sqrt X\log(2X))$ for $X<p\le X^{10}$.
 In an ordinary disc at most one root exceeds $\log p/(p-1)$
 by the ordinary two-point estimate of \cite[Theorem~C]{comp}.
-This root costs at most $2\log X$ after truncation, and all others
-cost $O((\log p/p)\sum h)$.
+It costs at most $10\log X$ after truncation, and all others
+cost $O((\log p/p)\sum h)$ in total.
 
-In a supersingular disc the remaining layers have $p\mid D$ and
-depth at most $\frac12\log p$ by the layer bound of
-\cite[Section~5]{comp} at good places. For these orders
+At a good supersingular place the layer comparison of
+\cite[Section~5]{comp} bounds positive depths by $\log p/M$
+outside inert layer zero. Here $M=(p+1)p^{k-1}$ for inert
+$k=v_p(f)>0$ and $M=2p^k$ for ramified $k\ge0$.
+The center is unramified and the coarse parameter unbranched,
+so the layer valuation $1/M$ cannot equal the center's integral
+valuation relative to the unramified reference lift.
+Thus $k>0$ costs $O((\log p/p)\sum h)$.
+
+For ramified $k=0$ we must have $p\le X$. Each specialized
+generator gives a primitive class in $V$. Divisibility at $p$
+would give $p^2\mid D$ by the quadratic form, and divisibility
+at $l\ne p$ after scalar subtraction would kill the $l$-torsion
+also in characteristic zero by finite etaleness, contradicting
+generation of the endomorphism order. Each direction accounts
+for at most two roots. Indeed choose signs and scalar translates
+to fix the same generator. There are only two induced quadratic
+embeddings on Lie algebras. For the same embedding the commuting
+case of \cite[proof of Theorem~C]{comp} bounds the marked
+distance in valuation by $1/(p-1)$ for distinct roots.
+But each positive depth is exactly $\tfrac12\log p$ by the
+layer formula, so in this nonelliptic disc the marked valuation
+would be at least $1/2>1/(p-1)$. The unrestricted $m=1$
+bound after Lemma~\ref{lattice} now gives
 \[
-       \sum_{\substack{D\in\calD(X)\\p\mid D}}h(D)
-                      \ll X^{3/2}/p+X .
+ \ll (1+X/\sqrt p+X^{3/2}/p)\log p
+       \ll X^{3/2}\log p/p
 \]
-Indeed $A\le\sqrt X$, $|B|\le A$ and $C\ll X/A$. When $p\nmid A$,
-each $B$ restricts $C$ to one residue class, giving $O(X/p+A)$
-per $A$. Use $O(X)$ per multiple of $p$. This contribution occurs
-only for $p\le X$.
+for this layer, without a boundary term for counting orders
+in progressions.
 
-Finally $\sum h\asymp X^{3/2}$. The upper bound follows from
-the same unrestricted count. For the lower bound put
+Finally $\sum h\asymp X^{3/2}$. For the upper bound count
+reduced forms with $A\le\sqrt{X/3}$ and $|B|\le A$.
+For each pair $A,B$ there are at most $(X+B^2)/(4A)\ll X/A$
+choices of $C$. Summing over $B$ and then $A$ gives the bound.
+For the lower bound put
 $T=\lfloor\sqrt X/20\rfloor$ and take
 \[
  T<A\le2T,\quad 0<B\le T,\quad 2T<C\le3T,\quad (A,B)=1 .
@@ -1110,8 +1287,17 @@ These forms are strictly reduced and primitive, with
 $4AC-B^2\le24T^2<X$. Pairs excluded by a common divisor number
 at most $T^2\sum_{l\ge2}l^{-2}+O(T\log T)$, with the series
 strictly less than one. This gives a positive proportion for
-large $X$. Sum over at most $n_F$ places and divide through,
-using $\log p/\sqrt p\ll1$ in \eqref{sums}.
+large $X$. Sum over at most $n_F$ places and divide through
+to obtain \eqref{weighted}.
+
+On $Y/2<N\le Y$ multiply the numerator bound by
+$O_\nu(Y^{-1/2+\nu})$ using Siegel's estimate. This gives
+\[
+ \sum_{Y/2<N\le Y} U_p^*/h
+    \ll_{\alpha,\nu}Y^\nu\{Y(\log p)/p+\log^2(2Y)\}.
+\]
+Summing dyadically with $0<\nu<\eps$ and dividing by
+$|\calD(X)|$ proves \eqref{dyadic}, ineffectively.
 \end{proof}
 
 \subsection{The fixed-place main term}
@@ -1148,16 +1334,17 @@ congruences and replaces $X$ by $X/l^2$. The main term gains
 $\prod_{l\ne p}(1-l^{-3})$, with tail $O_e(\sqrt X)$.
 The summed error is $O_e(X/q_m+\sqrt X\log(2X))$.
 Divide by two for sign. There is no further multiplicity in a
-nonelliptic disc. Sum through $\lceil2\log_p X\rceil$ levels.
+nonelliptic disc. Sum through $\lceil10\log_p X\rceil$ levels.
 The geometric main term has bounded omitted tail and the errors
-sum to $O_p(X)$ for fixed model. Deeper terms are covered by
-the excess estimate above. Multiplication by $\log p$ finishes
-\eqref{mass}, hence Theorem~\ref{C}.
+sum to $O_p(X)$ for the fixed model. Deeper terms are covered
+by \eqref{excess}. Multiplication by $\log p$ finishes
+\eqref{mass} and hence Theorem~\ref{C}.
 \end{proof}
 
 \subsection{The factorization in one field}
 \begin{proof}[Proof of Theorem~\ref{D} at good places]
-Pair roots only at the same place. Suppose two distinct inert
+Fix the field discriminant $d$ and a place above $p$.
+Suppose two distinct inert
 layer-zero roots in the disc have common depth at least $m\log p$.
 If the specialized generators commute, their trace-zero directions
 are on a single rational line by the quadratic centralizer.
@@ -1179,20 +1366,40 @@ one. Hence
                          S>p^{2m-1}.
 \end{equation}
 
-Order the logarithms $L_i=\log N_i$ so that $L_1\le L_2$ and
-take $m$ the smaller of the two integer depth levels, without
-assuming the same ordering for depths. For exceptions,
+Order the logarithms $L_i=\log N_i$ so that $L_1\le L_2$.
+Write $R_i=n_i\log p$ and $m=\min(n_1,n_2)$. For exceptions
+we have $m\log p>A L_1$ regardless of the order of the depths.
+Thus \eqref{strict} gives
 \begin{equation}\label{growth}
  L_2>(4m-2)\log p-L_1>(4A-1)L_1-2\log p .
 \end{equation}
-If both depths equal $m\log p$ with $m\ge m_0$, then
-$\log S<m\log p/A\le(2m-1)\log p$ for the stated endpoint,
-contradicting \eqref{strict}. For $L_1\ge2\log p/(2A-1)$
-the right side of \eqref{growth} is at least $2A L_1$.
-Below this cutoff any pair satisfies $2m-1<2/(2A-1)$.
-Except for at most one root, all such depths thus lie in boundedly
-many integer levels, each used at most once. Geometric growth
-in the remaining range gives $O_A(1+\log\log(3X))$.
+For any $A>1/2$ put $B=\log p/(2A-1)$. Equivalently,
+\[
+            L_2-B>(4A-1)(L_1-B).
+\]
+Now impose $m\ge m_0$ and $A\ge m_0/(2m_0-1)$. Since
+$m/(2m-1)$ decreases with $m$, we obtain
+\[
+       A L_2\ge A\log S>A(2m-1)\log p\ge m\log p .
+\]
+Consequently $n_2>m$, so $n_1=m<n_2$. Also $L_1<L_2$
+since $A L_1<n_1\log p$. This excludes both equal and
+reversed depths. The shifted growth inequality itself needed
+neither this ordering nor the level restriction.
+
+If $L_1,L_2\le2B$, then $2m-1<2/(2A-1)$ by \eqref{strict}.
+Thus apart from at most one root the depth levels in this
+range are bounded, and each level occurs at most once.
+Above $2B$ the shifted logarithms start above $B$ and grow
+geometrically. At $A=1$ this gives, per good supersingular
+place and field, at most
+\begin{equation}\label{explicitcount}
+          3+\frac{\log^+(\log X/\log p)}{\log 3}
+\end{equation}
+exceptions. Indeed below or at $2B$ only level one and one
+further root are possible. For $A\ge m_0/(2m_0-1)$ the
+restricted count is $O_{m_0}(1+\log\log(3X))$ by using that
+endpoint throughout.
 At $A=1$ the supersingular layers with $p\mid D$ are excluded
 by their half-level bound and $N\ge p$. In an ordinary disc
 $\log p/(p-1)<\log3$ allows at most one root. Taking the union
@@ -1238,8 +1445,8 @@ algebraically closed residue field. Rigidity gives equality and
 faithfully flat descent gives the lifts on the fixed truncation.
 The commutator has zero differential on the one-dimensional Lie
 algebra. The precision lemma of \cite[Section~5]{comp} gives
-$n/e_0\le\lfloor v_p(\nrd c)/2\rfloor+l$ with $l$ fixed by
-the model. Thus $v_p(\nrd c)\ge2t-2/e_0-2l$.
+$n/e_0\le\lfloor v_p(\nrd c)/2\rfloor+l$, where
+$l=1+\lfloor e_0/(p-1)\rfloor$ suffices. Thus $v_p(\nrd c)\ge2t-2/e_0-2l$.
 
 In \eqref{factor} the smaller factor valuation is at most
 $v_p(S)$, even at two. We do not require coprimality. The larger
@@ -1250,9 +1457,13 @@ strictly smaller than $S$. We have proved
 \end{equation}
 with loss $(2d_y+1/e_0+l+(3+2K)/2)\log p$ enlarged for shallow,
 commuting and $n=0$ cases. Thus $L_2>(4A-1)L_1-4C_{\alpha,p}$.
-For $A>1/2$ the growth ratio is at least $2A$ beyond
-$4C_{\alpha,p}/(2A-1)$. Below it only finitely many roots occur
-even over all fields. This proves the fixed-prime assertion
+For $A>1/2$ subtract $2C_{\alpha,p}/(2A-1)$ from both
+logarithms to get growth by $4A-1$. Count from the first
+shifted logarithm above one. Below it only finitely many roots
+occur even over all fields. Thus the count is at most
+\[
+       \frac{\log\log X}{\log(4A-1)}+O_{\alpha,p,A}(1)
+\]
 uniformly in $d$. For a global center take the maximum over
 the finitely many bad places at $A=1$ to finish \eqref{endpoint}.
 \end{proof}
@@ -1262,10 +1473,64 @@ asserting existence of extremal CM pairs. For $x=p^{2m-1}$ the
 integers $S=x+1$, $z_{\rm tr}=x-1$ satisfy \eqref{factor} with
 product $x$. Thus positivity, parity and divisibility alone
 allow the smallest integer strictly above $x$ for $S$.
-The equal-level comparison requires $m/A\le 2m-1$ and its
+The depth comparison requires $m/A\le 2m-1$ and its
 largest required ratio on $m\ge m_0$ occurs at $m_0$.
+If $m/A>2m-1$, one can choose real numbers
+$L_1<L_2$ strictly between $(2m-1)\log p$ and $m\log p/A$.
+Then \eqref{strict} and the two exceptional inequalities allow
+both $(n_1,n_2)=(m,m)$ and $(m+1,m)$ at the level of real
+inequalities alone.
 Likewise the asymptotic coefficient $4A-1$ from \eqref{localgap}
 exceeds one exactly for $A>1/2$.
+
+\subsection{Attaining the order in a single field}
+\begin{proof}[Lower bound in Theorem~\ref{D}]
+Work at $13$ on the reduction of the curve of discriminant
+$-7$ and invariant $-3375\equiv5\bmod13$. This is a
+nonelliptic supersingular disc since $-7$ is nonsquare modulo
+$13$. Take a good model over $\Q_{13}$ and specialize
+$\omega=(1+I)/2$, $I^2=-7$. Frobenius $\pi$ has square $-13$
+and $\pi I=-I\pi$. Indeed Galois conjugates the CM action
+through its two Lie embeddings, exchanged by Frobenius.
+The lattice generated by $1,\omega,\pi,I\pi$ has index $14$
+in $R$. Its absolute trace determinant is $(14\cdot13)^2$
+by orthogonality in the basis with $I$ replacing $\omega$,
+and that of $R$ is $13^2$.
+
+For a positive multiple $u$ of $91$ put
+\[
+ a=1-52u^2,\qquad b=2u,\qquad f=1+52u^2,\qquad
+ v(u)=a\omega+bI\pi .
+\]
+Then $Q(v(u))=7(a^2+52b^2)=7f^2$.
+The coefficients $a,b$ are coprime. Any prime of content in
+$V$ must therefore divide $14$, and neither two nor seven
+has square dividing $7f^2$. Thus the class is primitive.
+It has nonscalar differential, and its trace-zero direction
+anticommutes with Frobenius. The corresponding CM root $z(u)$
+has size $N(u)=7f^2$ and lies in $\Q_{13}$ by the marked
+direction construction. Since the lattice index is a unit at
+$13$, one can use its basis in \eqref{direction}. Thus
+\[
+ v_{13}(z(u)-z(u'))=1+v_{13}(u-u')
+\]
+because $b/a-b'/a'=2(u-u')(1+52uu')/(aa')$.
+
+Start with $u_1$ sufficiently large. At each step take either
+$k_j=\lceil(A+1)\log_{13} N(u_j)\rceil$ or the next integer
+and put $u_{j+1}=u_j+7\cdot13^{k_j}$. We have
+$\log N(u_{j+1})=4(A+1)\log N(u_j)+O(1)$.
+The exponents increase strictly, so the limit of $z(u_j)$ has
+depth $(1+k_j)\log13>A\log N(u_j)$ from $z(u_j)$.
+Two sequences differing first at step $j$ have different
+limits by the same distance formula at the smaller exponent.
+Uncountably many limits remain after removing the algebraic
+numbers. At $X=N(u_j)$ each such center has at least
+$j\gg_A\log\log X$ exceptions, all with $d=-7$.
+This proves sharpness of the growth order for finite local
+degree. It does not establish sharpness for global algebraic
+centers or failure at $A=1/2$.
+\end{proof}
 
 \subsection{The elliptic counterexample}\label{elliptic}
 At $p=5$, $\alpha=0$, $d=-3$ the fixed-prime statement fails
@@ -1290,19 +1555,23 @@ This example concerns the exact elliptic center. Non-CM centers
 reducing to elliptic values were included in \eqref{localgap}.
 
 \subsection{What is lost on varying the field}
-For general fields the available inequality is
-$N_1N_2\ge p^{2m-1}$. For $A>1$ equal levels require
+At a good supersingular place with $A>1$ only the inert layer
+with $p\nmid f$ can contribute. Allowing different fields,
+the area estimate in Lemma~\ref{lattice} gives
+$N_1N_2\ge4p^{2m-1}$ for distinct roots. Equal levels require
 $2m/A>2m-1$, while $L_2>(2A-1)L_1-\log p$ gives growth by
 $A$ once $L_1\ge\log p/(A-1)$. Below this cutoff two roots have
 $2m-1<2/(A-1)$, so the same counting argument applies on levels
-$m\ge m_0$ when $A\ge2m_0/(2m_0-1)$. The remaining levels satisfy
+$m\ge m_0=\lceil A/(2(A-1))\rceil$, where $2m/A\le2m-1$.
+The remaining levels satisfy
 \[
           1\le m<A/(2(A-1)),\qquad N<p^{m/A}.
 \]
 Use \eqref{slice} with $Y=\min(X,p^{m/A})$. The exponents
 $m/A-m+1/2$ and $3m/(2A)-2m+1$ decrease with $m$ and the second
 is smaller at one. Thus for $1<A<2$ the all-field count at good
-primes is $O_{\alpha,A}(1+\log\log(3X)+p^{1/A-1/2})$.
+primes is $O_{\alpha,A}(1+\log\log(3X)+p^{1/A-1/2})$,
+including the at most one exception per ordinary place.
 The shallow cost remains. Summing the single-field supremum over
 fields would give no such estimate.
 
@@ -1356,44 +1625,6 @@ is solved by $\gamma=qA/B$ when $\gamma$ is treated as unknown.
 The actual comparison constant is fixed. Eliminating it from
 one such equation alone imposes no constraint.
 
-\begin{lemma}\label{radius}
-At $\lambda_0=-1$ the common Taylor radii of the entries are
-\begin{equation}\label{radii}
- R_\infty=1,\qquad R_l=1\ (l\text{ odd}),\qquad R_2=2^{-5/2}.
-\end{equation}
-The weighted product is $2^{-5/2}$ over every number field and
-is unchanged by nonzero algebraic scaling of the variable.
-\end{lemma}
-\begin{proof}
-Complex analyticity up to the nearest singularity and
-Lemma~\ref{reduction} at odd primes give the lower bounds.
-A common radius greater than one would make $Y'Y^{-1}$ regular
-at $s=1$ since $\det Y=1$, contradicting \eqref{pf}.
-At two, for $f=\sum a_ns^n$ in the first row, \eqref{scalar} gives
-\[
- a_{n+1}=\frac{3n}{2(n+1)}a_n-
- \frac{(2n-1)^2}{8n(n+1)}a_{n-1}\qquad(n\ge1).
-\]
-Write $b_n=n!(A_n,B_n)$ and
-$C_n=2^{3\lfloor n/2\rfloor+2(n\bmod2)} b_n$.
-Then $C_0=(1,0)$, $C_1=(1,1)$ and
-\[
- C_{n+1}=a(n) C_n-(2n-1)^2 C_{n-1},\qquad
- a(n)=\begin{cases}6n& n\text{ even},\\3n& n\text{ odd}.\end{cases}
-\]
-Modulo two the odd vectors are always $(1,1)$ and even vectors
-alternate between $(1,0)$ and $(0,1)$. Therefore
-\[
- \max(-v_2(A_n),-v_2(B_n))
- =3\lfloor n/2\rfloor+2(n\bmod2)+v_2(n!).
-\]
-The ratio $v_2(n!)/n$ tends to one by summing
-$\lfloor n/2^j\rfloor$. The second row is $2d_\lambda f'+\lambda f$
-in the respective columns and cannot reduce the radius.
-Replacing $s$ by $tX$ divides each radius by $|t|_v$, proving
-the last assertion by the product formula.
-\end{proof}
-
 For $t\ne0$ algebraic and a finite set $S$ of finite places with
 $|t|_v<R_v$, put $\Lambda_S=\sum_{v\in S}w_v\log(R_v/|t|_v)$,
 $w_v=[K_v:\Q_v]/[K:\Q]$. By the product formula
@@ -1405,10 +1636,20 @@ $w_v=[K_v:\Q_v]/[K:\Q]$. By the product formula
 Order $m$ truncation compared with $m\hw(t)$ and coefficient
 cost $cm$, $c\ge0$, would require $\Lambda_S>\hw(t)+c$ to
 leave positive linear gain. This diagnoses that comparison alone.
-A height theorem assuming exact global relations cannot be applied
-merely because a local evaluation at a fixed center is small.
-The CM eigenvalue relation holds at the moving root, and replacing
-that root by the center introduces an error.
+For comparison, in the formulation of Bombieri's principle
+in \cite[Section~3.1]{survey}, a homogeneous relation at an
+algebraic argument must hold exactly at every place of a common
+field where the argument has norm strictly below both one and
+the common radius. Exceptionality also requires excluding
+specializations of functional relations of that degree.
+These are Taylor radii at a specified base, distinct from the
+generic radii in the arithmetic theory of differential systems.
+For $t=\prod p^{k_p}$ and $\zeta=i$ the only required places
+over $\Q(i)$ for the two matrices are those over $S$.
+Even here \eqref{cmline} is exact at the moving pair
+$(x,x^\sigma)$, which need not lie on the fixed parameter line.
+At the center \eqref{small} controls an error. No global
+height theorem for exact relations is used in \eqref{joint}.
 
 For clarity the change to the coarse height satisfies
 \begin{align*}
@@ -1688,60 +1929,63 @@ both have depth $\log13$ and qualify for $A=6/5$.
 Sparsity alone leaves an isolated large term uncontrolled.
 
 \subsection{Finite verification}\label{checks}
-The supplementary code in \texttt{scripts/} uses only the Python
-standard library and runs with assertions enabled. Two constructions
-recover integral class polynomials by bounded-error complex
-arithmetic, using the Fourier expansion and theta constants.
-In the theta computation the 180 polynomials through $N=360$
-account for 953 roots. The checks have the following scope.
+The Python programs in \texttt{scripts/} use the standard library
+with assertions enabled. Independent Fourier and theta expansions
+give identical class polynomials for all 180 orders through
+$N=360$ (953 roots). Both use integer arithmetic to enclose
+complex values and bound the tails before rounding.
 
 \begin{itemize}
-\item The differential recurrence, divided denominators and
-formal primitives are tested independently, including 2886
-coefficient congruences. Modular ranks are 16 and 100 in the
-two monomial spaces. A degree-three row of order 63 is multiplied
-by $(s-3)^2$ to force loss of rank at evaluation. Rank returns
-at derivative 17 in this test.
-\item The first calculation checks \eqref{cmline} modulo $p^{11}$
-on 88 marked roots. A second calculation tests 2580 lifts with
-1908 sign-sensitive cases after fixing a recovered direction.
-Compatibility with a norm does not identify an actual endomorphism.
-The two-place sample uses $(7,-36)$ and $(11,-56)$ with $s=77i$,
-below the sufficient height threshold.
-\item Resultant factorizations, \eqref{modular}, grid ranks and
-cross-ratios are tested by exact identities. Shifted Newton polygons
-include the nearest root with multiplicity. At $X=220$ the 444
-roots give total depths $222\log13$ and $156\log19$ at
-$5+13/2$ and $7+19/2$ respectively.
-\item The 3709 same-field pairs in the small sample reach only
-common level one. A separate lattice test at 13 includes a
-level-two pair of size 8795. Wild discs at two and three test
-nonuniqueness and fractional depths. The calculation at five
-checks the norm and distinct ratios in Section~\ref{elliptic}.
+\item The scalar and matrix recurrences agree through order 99.
+The programs check 2896 formal primitive congruences and clear
+4640 tensor coefficients. The monomial spaces for $r=1,2$ have
+modular ranks 16 and 100 on opposite rays. At $r=1$ the rank
+is 16 for $\zeta=1+i$ and 10 for a real direction. Modulo 1013
+a degree-three row of order 63 is multiplied by $(X-3)^2$.
+At $X=3$ the first independent rows have indices $2,\ldots,17$,
+with total excess 32 over $0,\ldots,15$.
+\item For 356 marked roots, including 42 at three, a norm search
+finds coefficients satisfying \eqref{cmline} modulo $p^{11}$.
+A second calculation recovers directions modulo $p^{12}$ before
+testing norm compatibility. Of 2580 lifts, 1908 distinguish the
+two signs of the mixed term. These congruences do not identify
+an actual endomorphism. The two-place example uses $(p,D)=(7,-36)$
+and $(11,-56)$ with $s=77i$, below the sufficient height threshold.
+At three the tests also cover a derivative loss of five in the
+Legendre map and a loss of three on returning along $\Phi_3$.
+\item The programs check resultants, \eqref{modular}, grid ranks
+and cross-ratios. For each order at $5+13/2$ and $7+19/2$,
+the Newton polygon gives the full sum and the nearest depth.
+Four truncations per order and place agree with the corresponding
+Gauss minima, including 162 cases of a positive tie and 172
+cases of no positive depth. At $X=220$ the 444 roots give total
+depths $222\log13$ and $156\log19$, respectively.
+\item All 3709 same-field pairs of positive-depth inert roots in
+the sample have minimum level one. For $d=-7$ we check 946
+distances and 18 strict approximation steps. A rational grid for
+$\log_p N$ tests \eqref{growth}, including ties and reversals
+below the level cutoff. These are numerical comparisons only.
+Tests at two and three cover nonuniqueness and fractional depths,
+and those at five check the norm and ratios in Section~\ref{elliptic}.
 \end{itemize}
-These finite computations test formulas and failure modes.
-The asymptotic and all-discriminant claims depend on the proofs.
 
 \subsection{A reproducible second-level comparison}
-Here is more detail on the test at 13. In the quaternion model
-$I^2=-7$, $\pi^2=-13$, $I\pi=-\pi I$, take
+At 13 use the reduction of the lift of discriminant $-7$, with
+$I^2=-7$, $\pi^2=-13$ and $I\pi=-\pi I$. Put
 \[
  \omega=(1+I)/2,\qquad
  w=(1+\pi+I(1+\pi)/7)/2 .
 \]
-The lattice with basis $1,\omega,\pi,w$ is an order. For example,
-direct multiplication gives
-\begin{align*}
- \omega\pi&=7w-3-3\pi-\omega,& \omega w&=2(2w-1-\pi),\\
- \pi w&=-6+\pi+I-w,& w^2&=w-4 .
-\end{align*}
-Use $\omega^2=\omega-2$ and conjugation for the remaining
-products. The trace pairing has absolute determinant $13^2$.
-At 13 the order contains the unramified quadratic integers
-generated by $\omega$ and their multiples by the uniformizer
-$\pi$, so is maximal there. Away from 13 the trace determinant
-is a unit, ruling out any proper integral overorder. The lift
-of discriminant $-7$ identifies the disc by $-3375\equiv5\bmod13$.
+Choose the sign of Frobenius $\pi$ so it acts trivially on
+$\ker I$. This is possible since the subgroup of order seven
+is stable and $\pi^2=-13\equiv1\bmod7$. Now
+$7w=(3+\omega)(1+\pi)$ is integral. On the seven-torsion
+$14w$ acts as $I(1+\pi)=(1-\pi)I$, hence as zero since
+$I^2=-7$. Thus $7w$ kills the seven-torsion and factors through
+$[7]$, proving $w\in R$. Since $14w=6+2\omega+7\pi+I\pi$,
+replacing $I\pi$ by $w$ in the index-14 lattice used in
+Theorem~\ref{D} divides its covolume by 14. Hence
+$1,\omega,\pi,w$ form a basis of $R$.
 
 In the quotient by scalars take $a\omega+b\pi+cw$. The form is
 \[
@@ -1758,7 +2002,7 @@ For the smaller sample, count primitive directions up to sign
 with $Q\le360$ in each of the $13^2$ classes. Independently,
 remove the content of $H_D(5+13X)$ for each inert layer-zero
 order in the range and count roots with multiplicities over
-$\F_{13}(\sqrt2)$. The two occupancy distributions agree:
+$\F_{13}(\sqrt2)$. Both computations give the following distribution.
 \[
 \begin{array}{c|rrrrr}
  \text{roots in a class}&1&2&3&4&5\\ \hline
@@ -1775,6 +2019,10 @@ part of this test.
 \bibitem{Andre}
 Y. Andr\'e, \emph{$G$-Functions and Geometry}, Aspects of
 Mathematics E13, Vieweg, Braunschweig, 1989.
+\bibitem{survey}
+Y. Andr\'e, \emph{$G$-functions, motives, and unlikely intersections
+-- old and new}, Rend. Lincei Mat. Appl. \textbf{36} (2025),
+381--392, \href{https://doi.org/10.4171/RLM/1075}{doi:10.4171/RLM/1075}.
 \bibitem{Bombieri}
 E. Bombieri, \emph{On $G$-functions}, in Recent Progress in
 Analytic Number Theory, Vol.~2 (1981), 1--67.
@@ -1789,7 +2037,8 @@ Proc. Natl. Acad. Sci. USA \textbf{81} (1984), 7261--7265.
 \bibitem{HMR}
 S. Herrero, R. Menares and J. Rivera-Letelier,
 \emph{There are at most finitely many singular moduli that are
-$S$-units}, Compos. Math. \textbf{160} (2024), 732--770.
+$S$-units}, Compos. Math. \textbf{160} (2024), 732--770,
+\href{https://arxiv.org/abs/2102.05041}{arXiv:2102.05041}.
 \bibitem{comp}
 omoriray, \emph{Uniform $p$-adic Separation of Singular Moduli,
 Truncated Orbit Averages, and Lower Bounds for Primes with

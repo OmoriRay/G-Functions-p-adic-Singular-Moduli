@@ -2,15 +2,22 @@
 
 Companion paper [v4.0.0](https://doi.org/10.5281/zenodo.25656611) supplies the local CM and truncated mean estimates.
 
-Version 1.0.0, December 27, 2026.
+Version 2.0.0, December 28, 2026.
 
 **Sole responsible author** omoriray
 
 [Preprint](paper/main.pdf) | [Submission](paper/tlms-submission.pdf) | [Source](paper/main.tex)
 
-We prove logarithmic p-adic approximation for an explicit infinite family of non-CM centers and their prime-to-p isogenous targets. We give a simultaneous obstruction, average full orbit sums over discriminants and count exceptional roots in each imaginary quadratic field. The closest root is included. The mean is over discriminants with one prime fixed throughout. The general pointwise and per-discriminant problems remain open.
+## Results in v2.0.0
 
-omoriray is the sole responsible human author. OpenAI Codex assisted with mathematical development, drafting, internal adversarial review, revision and computational checks. Section 1.1 describes the verification and its limits. Finite checks do not certify the general proofs.
+- **Pointwise approximation.** For every prime $p \equiv 3 \pmod 4$, including 3, the center $J(-1+ip^k)$ satisfies the logarithmic bound when $k\log p>224000$. The result extends to fixed nonreal Gaussian directions at sufficient scale and to fixed isogenous targets, including isogenies of degree divisible by $p$.
+- **Several primes.** A single Pade determinant bounds the minimum normalized depth for independently chosen roots and targets. The explicit height condition uses the sum of the local scales. Its proof controls the sum of the derivative orders needed to recover rank.
+- **Full orbits.** The averages include the closest root and hold with one prime fixed throughout each discriminant average. At good primes the effective root-weighted bound is $O_\alpha((\log p)/p+\log^2(2X)/X)$. The paper also gives a first-moment estimate with equal weight per discriminant and a fixed-place main term on the inert layer of conductor prime to $p$.
+- **One quadratic field.** The exceptional count is $O(1+\log\log X)$ uniformly in the prime at threshold one and for fixed local data above one half. At good primes on the inert layer of conductor prime to $p$, levels at least $m_0$ admit the uniform threshold $m_0/(2m_0-1)$. Transcendental centers in $\mathbb Q_{13}$ attain the growth order for field discriminant $-7$.
+
+The general pointwise problem and the uniform bound for every discriminant remain open for arbitrary algebraic non-CM centers. Theorem E explains limitations of period elimination, representations by primitives and auxiliary polynomial arguments.
+
+omoriray is the sole responsible author. OpenAI Codex assisted with mathematical development, English drafting and revision, internal proof review and computational verification. Section 1.1 describes the methodology and the limits of the finite checks.
 
 ## Reproduce in PowerShell
 
@@ -24,4 +31,13 @@ node scripts/ascii-pdf.mjs
 node .github/check.mjs
 ~~~
 
-The checker requires both fresh TeX logs and runs both supplementary programs. Keep the scripts together. They use independent class polynomial algorithms and share test routines. CI additionally compares the rebuilt page commands against the committed PDFs. The journal source reserves commented contact fields for the author.
+The checker reads both TeX logs, compares the PDF page commands and metadata, and runs both Python programs. To run the arithmetic checks separately, keep the scripts together and use
+
+~~~powershell
+python -B scripts/verify_gfunction_bounds.py
+python -B scripts/verify_averages_and_thresholds.py
+~~~
+
+The Fourier and theta computations agree on 180 class polynomials with 953 roots. The threshold grid tests strict inequalities, including ties and reversed depths below the level cutoff. These finite tests do not certify the general proofs.
+
+CI also compares the rebuilt page commands with the committed PDFs. The submission source differs only by commented contact fields for the author.

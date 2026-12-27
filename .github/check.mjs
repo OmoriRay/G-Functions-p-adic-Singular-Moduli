@@ -8,8 +8,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds';
-const version = '1.0.0';
-const date = 'December 27, 2026';
+const version = '2.0.0';
+const date = 'December 28, 2026';
+const isoDate = '2026-12-28';
 const author = 'omoriray';
 
 function checkTree(dir) {
@@ -59,6 +60,7 @@ function checkPaper(path) {
   assert.deepEqual(keys.filter(k => !cites.includes(k)), [], 'Uncited entries in ' + path);
   assert.equal(matches(/\\begin\{(theorem)\}/g).length, 5);
   assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([A-Z])\}/g), ['A', 'B', 'C', 'D', 'E']);
+  assert.match(tex, /\\usepackage\[[^\]]*\bhypertexnames=false\b[^\]]*\]\{hyperref\}/);
   assert.deepEqual(matches(/pdftitle=\{([^}]*)\}/g), [title]);
   const titles = matches(/\\title(?:\[[^\]]*\])?\{([^}]*)\}/g);
   assert.deepEqual(titles.map(t => t.replace('$p$', 'p').replace('$G$', 'G').replaceAll('\n', ' ')), [title]);
@@ -107,6 +109,7 @@ assert.equal(journal.source, main.source.replace('\\author{omoriray}',
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.equal(metadata.title, title);
 assert.equal(metadata.version, version);
+assert.equal(metadata.publication_date, isoDate);
 assert.deepEqual(metadata.creators, [{ name: author }]);
 assert(metadata.keywords.includes('ternary quadratic forms'));
 const readme = read('README.md').split(/\r?\n/);
@@ -117,6 +120,7 @@ assert.equal(readme[6], '**Sole responsible author** ' + author);
 const cff = read('CITATION.cff').replaceAll('\r\n', '\n');
 assert.deepEqual(cff.match(/^ *title:.*$/gm), ['title: "' + title + '"', '  title: "' + title + '"']);
 assert.deepEqual(cff.match(/^ *version:.*$/gm), ['version: "' + version + '"']);
+assert.deepEqual(cff.match(/^date-released:.*$/gm), ['date-released: "' + isoDate + '"']);
 assert.deepEqual(cff.match(/^ *notes:.*$/gm), ['  notes: "Preprint v' + version + ', ' + date + '."']);
 assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
   ['authors:\n  - family-names: "' + author + '"\n', '  authors:\n    - family-names: "' + author + '"\n']);
