@@ -2,14 +2,14 @@
   "title": "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "publication_date": "2026-12-28",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "For primes p congruent to 3 modulo 4, including 3, we prove logarithmic p-adic approximation bounds for explicit non-CM centers on nonreal Gaussian rays and for their fixed isogenous targets. A single Pade determinant gives a simultaneous bound for independently chosen CM roots at several primes. For arbitrary algebraic non-CM centers we retain the closest root in full orbit averages over discriminants and obtain an effective root-weighted estimate at good primes. In one imaginary quadratic field the exceptional count is doubly logarithmic at threshold one uniformly in p and above one half for fixed local data. Transcendental centers in Q_13 attain this order for field discriminant -7. omoriray is the sole responsible author. OpenAI Codex assisted with mathematical development, English drafting and revision, internal proof review and computational verification. Section 1.1 describes the methodology and the limits of the finite checks.",
+  "description": "At the Legendre base j=1728 we prove logarithmic p-adic approximation bounds for J(-1+i p^k) when p is 3 modulo 4 and k log p exceeds 15842. We extend the construction to directions in any imaginary quadratic field at primes also inert there, with a field-dependent height test, and to fixed isogenous targets. A single Pade determinant controls different roots at several primes. Full orbit averages over discriminants satisfy a uniform higher moment bound. For a fixed local center in the non-CM case the exceptional count in one field grows at most logarithmically at threshold one half and doubly logarithmically above it. Transcendental centers in Q_13 attain both orders for field discriminant -7. The marked period coordinate is transcendental over fields of iterated integrals of algebraic differentials on finite covers. omoriray is the sole responsible author. OpenAI Codex assisted with mathematical development, English drafting and revision, internal proof review and computational verification. Section 1.1 describes the methodology and the limits of the finite checks.",
   "keywords": [
     "singular moduli",
     "p-adic approximation",

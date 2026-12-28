@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds';
-const version = '2.0.0';
+const version = '3.0.0';
 const date = 'December 28, 2026';
 const isoDate = '2026-12-28';
 const author = 'omoriray';
@@ -43,7 +43,7 @@ function pages(pdf, byline) {
 
 function checkPaper(path) {
   const src = read(path);
-  assert.doesNotMatch(src, /check\s*\.\s*mjs|\.github/i, 'Infrastructure in ' + path);
+  assert.doesNotMatch(src, /check\s*\.\s*mjs|\.github|scripts[\\/]|verify_\w+\.py/i, 'Infrastructure in ' + path);
   const tex = src.replaceAll('\r\n', '\n').replace(/(?<!\\)%.*/g, '');
   assert.doesNotMatch(tex, /\\tag\b|\\numberwithin\{equation\}|\\setcounter\{equation\}/);
   const matches = pattern => Array.from(tex.matchAll(pattern), m => m[1]);
@@ -60,6 +60,12 @@ function checkPaper(path) {
   assert.deepEqual(keys.filter(k => !cites.includes(k)), [], 'Uncited entries in ' + path);
   assert.equal(matches(/\\begin\{(theorem)\}/g).length, 5);
   assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([A-Z])\}/g), ['A', 'B', 'C', 'D', 'E']);
+  for (const label of ['cut', 'margin', 'many', 'moments', 'sphere', 'binary', 'attain', 'isometry', 'step']) {
+    assert(labels.includes(label), 'Missing result ' + label + ' in ' + path);
+  }
+  assert.match(tex, /\\label\{cut\}\s*k\\log p>15842\s*\./);
+  assert.match(tex, /k\\log p>2700000/);
+  assert.match(tex, /p\^\{-\(q\+2\)\/3\+\\eps\}\+X\^\{-1\+\\eps\}/);
   assert.match(tex, /\\usepackage\[[^\]]*\bhypertexnames=false\b[^\]]*\]\{hyperref\}/);
   assert.deepEqual(matches(/pdftitle=\{([^}]*)\}/g), [title]);
   const titles = matches(/\\title(?:\[[^\]]*\])?\{([^}]*)\}/g);
@@ -96,16 +102,14 @@ function checkPaper(path) {
     heading + '\n' + block[0].replaceAll('\r\n', '\n') + '\n\n');
   assert(block[1].includes(author + ' directed the project and is solely responsible'));
   console.log(path + ' has ' + labels.length + ' labels and ' + keys.length + ' cited entries, ' + rebuilt.length + ' pages');
-  return { rendered: rebuilt, source: src.replaceAll('\r\n', '\n') };
+  return { rendered: rebuilt, source: src };
 }
 
 checkTree('.');
 const main = checkPaper('paper/main.tex');
 const journal = checkPaper('paper/tlms-submission.tex');
 assert.deepEqual(journal.rendered, main.rendered, 'Different PDF page commands');
-assert.equal(journal.source, main.source.replace('\\author{omoriray}',
-  '\\author{omoriray}\n% \\address{[Institution and postal address]}\n% \\email{[Corresponding author\'s email]}'),
-  'Manuscripts differ outside the journal contact fields');
+assert.equal(journal.source, main.source, 'Manuscript sources must be byte-identical');
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.equal(metadata.title, title);
 assert.equal(metadata.version, version);
@@ -127,7 +131,7 @@ assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
 console.log('ASCII, metadata and edition sync passed');
 
 assert.match(metadata.description, /OpenAI Codex.*Section 1\.1/);
-for (const file of ['verify_gfunction_bounds.py', 'verify_averages_and_thresholds.py']) {
+for (const file of ['verify_gfunction_bounds.py', 'verify_averages_and_thresholds.py', 'verify_refinements.py']) {
   const result = spawnSync('python', ['-B', 'scripts/' + file], { stdio: 'inherit' });
   if (result.error) throw result.error;
   assert.equal(result.status, 0, file + ' failed');

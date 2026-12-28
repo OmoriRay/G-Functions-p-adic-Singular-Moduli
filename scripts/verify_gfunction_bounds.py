@@ -443,7 +443,7 @@ def budgets():
     k = 2*price(2, hi, hi/2)//log_prime(7)[0]+1
     assert k*log_prime(7)[0]+log_prime(3)[0] > 2*price(2, hi, hi/2)
     assert gcd(5, 3*7) == 1 and 3*7 > 5
-    print("first k for the rounded test:", ks, "100 determinant budgets passed")
+    print("v2 regression, first k at cutoff 224000:", ks, "100 determinant budgets passed")
 
 
 def denominator_tests(y):
