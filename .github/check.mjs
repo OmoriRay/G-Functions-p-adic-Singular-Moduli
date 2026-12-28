@@ -7,10 +7,10 @@ import { execFileSync, spawnSync } from 'node:child_process';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
-const title = 'Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds';
-const version = '3.0.0';
-const date = 'December 28, 2026';
-const isoDate = '2026-12-28';
+const title = 'Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds for Transcendental Local Centers';
+const version = '4.0.0';
+const date = 'December 29, 2026';
+const isoDate = '2026-12-29';
 const author = 'omoriray';
 
 function checkTree(dir) {
@@ -63,8 +63,13 @@ function checkPaper(path) {
   for (const label of ['cut', 'margin', 'many', 'moments', 'sphere', 'binary', 'attain', 'isometry', 'step']) {
     assert(labels.includes(label), 'Missing result ' + label + ' in ' + path);
   }
-  assert.match(tex, /\\label\{cut\}\s*k\\log p>15842\s*\./);
-  assert.match(tex, /k\\log p>2700000/);
+  assert.match(tex, /\\label\{cut\}\s*k\\log p>7858\s*\./);
+  assert.match(tex, /k\\log p>1431030/);
+  assert.match(tex, /k\\log p>7062\\quad\(\\zeta=1\)/);
+  assert.match(tex, /k\\log p>9512\\quad\(\\zeta=\\omega\)/);
+  const chapters = tex.split(/^\\section\{/m);
+  assert.equal(chapters.length, 6);
+  assert.doesNotMatch(chapters.slice(2, 4).join(''), /\\cite(?:\[[^\]]*\])?\{[^}]*\bcomp\b|\[7\]/);
   assert.match(tex, /p\^\{-\(q\+2\)\/3\+\\eps\}\+X\^\{-1\+\\eps\}/);
   assert.match(tex, /\\usepackage\[[^\]]*\bhypertexnames=false\b[^\]]*\]\{hyperref\}/);
   assert.deepEqual(matches(/pdftitle=\{([^}]*)\}/g), [title]);
@@ -131,7 +136,8 @@ assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
 console.log('ASCII, metadata and edition sync passed');
 
 assert.match(metadata.description, /OpenAI Codex.*Section 1\.1/);
-for (const file of ['verify_gfunction_bounds.py', 'verify_averages_and_thresholds.py', 'verify_refinements.py']) {
+for (const file of ['verify_gfunction_bounds.py', 'verify_averages_and_thresholds.py', 'verify_refinements.py',
+  'verify_v4_eisenstein_and_symmetric.py']) {
   const result = spawnSync('python', ['-B', 'scripts/' + file], { stdio: 'inherit' });
   if (result.error) throw result.error;
   assert.equal(result.status, 0, file + ' failed');

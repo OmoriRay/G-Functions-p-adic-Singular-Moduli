@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "Please cite this preprint using the author and version below."
-title: "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds"
+title: "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds for Transcendental Local Centers"
 authors:
   - family-names: "omoriray"
-version: "3.0.0"
-date-released: "2026-12-28"
+version: "4.0.0"
+date-released: "2026-12-29"
 keywords:
   - "singular moduli"
   - "p-adic approximation"
@@ -16,12 +16,12 @@ keywords:
   - "MSC 2020 11J61"
   - "MSC 2020 11J91"
   - "MSC 2020 11R52"
-abstract: "At the Legendre base j=1728 we prove logarithmic p-adic approximation bounds for J(-1+i p^k) when p is 3 modulo 4 and k log p exceeds 15842. We extend the construction to directions in any imaginary quadratic field at primes also inert there, with a field-dependent height test, and to fixed isogenous targets. A single Pade determinant controls different roots at several primes. Full orbit averages over discriminants satisfy a uniform higher moment bound. For a fixed local center in the non-CM case the exceptional count in one field grows at most logarithmically at threshold one half and doubly logarithmically above it. Transcendental centers in Q_13 attain both orders for field discriminant -7. The marked period coordinate is transcendental over fields of iterated integrals of algebraic differentials on finite covers."
+abstract: "For k log p above 7858 we bound singular modulus depths at J(-1+i p^k) logarithmically in the absolute discriminant for primes 3 modulo 4. At the Eisenstein base the symmetric and cubic paths have sufficient cutoffs 7062 and 9512 for primes at least five congruent to 2 modulo 3. Together the families cover primes of density 3/4. A restricted Pade determinant controls a minimum across primes and gives an obstruction to isogeny pullback. We prove effective root-weighted averages and uniform moment bounds. Transcendental local centers attain the exceptional count orders in one quadratic field. The single marked coordinate is transcendental over fields of iterated integrals on finite covers."
 preferred-citation:
   type: unpublished
-  title: "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds"
+  title: "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds for Transcendental Local Centers"
   authors:
     - family-names: "omoriray"
   year: 2026
   month: 12
-  notes: "Preprint v3.0.0, December 28, 2026."
+  notes: "Preprint v4.0.0, December 29, 2026."

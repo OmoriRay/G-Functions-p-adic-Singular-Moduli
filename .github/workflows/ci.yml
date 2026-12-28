@@ -24,5 +24,9 @@ jobs:
             fi
           done
           node scripts/ascii-pdf.mjs
-      - name: Verify all files and run the arithmetic suites
-        run: node .github/check.mjs --compare-head
+      - name: Verify files and confirm the v4 suite ran
+        shell: bash
+        run: |
+          set -eo pipefail
+          node .github/check.mjs --compare-head | tee "$RUNNER_TEMP/check.log"
+          grep -Fx 'verify_v4_eisenstein_and_symmetric.py exit 0' "$RUNNER_TEMP/check.log"
