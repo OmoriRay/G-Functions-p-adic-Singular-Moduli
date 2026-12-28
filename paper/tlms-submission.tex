@@ -1349,7 +1349,8 @@ generation of the endomorphism order. Each direction accounts
 for at most two roots. Indeed choose signs and scalar translates
 to fix the same generator. There are only two induced quadratic
 embeddings on Lie algebras. For the same embedding the commuting
-case of \cite[proof of Theorem~C]{comp} bounds the marked
+case in the proof of the marked separation lemma in \cite{comp}
+bounds the marked
 distance in valuation by $1/(p-1)$ for distinct roots.
 But each positive depth is exactly $\tfrac12\log p$ by the
 layer formula, so in this nonelliptic disc the marked valuation
@@ -1536,8 +1537,10 @@ by \eqref{excess}. Multiplication by $\log p$ finishes
 \subsection{The factorization in one field}
 \begin{proof}[Proof of Theorem~\ref{D} at good places]
 Fix the field discriminant $d$ and a place above $p$.
-Suppose two distinct inert
-layer-zero roots in the disc have common depth at least $m\log p$.
+Suppose two distinct inert layer-zero roots in the disc each
+have depth at least $m\log p$ for an integer $m\ge1$.
+Write $u_i$ for their specialized order generators and
+$\phi_i=2u_i-\trd(u_i)$.
 If the specialized generators commute, their trace-zero directions
 are on a single rational line by the quadratic centralizer.
 Primitivity makes them equal up to sign and the marking then
@@ -1621,7 +1624,8 @@ depth by a fixed constant. For deep roots put
 $K=\lfloor\log_p(12e_\alpha)\rfloor$. Then
 $v_p(S)\le3+2K$ since $d$ is fundamental.
 Set $t=\min_i v_p(x_i-y)$. For commuting generators the marked
-comparison of \cite[proof of Theorem~C]{comp} bounds $t$ by
+comparison in the proof of the marked separation lemma in
+\cite{comp} bounds $t$ by
 $\max k_i+v_p(d)/2$ for distinct induced embeddings and by
 $1/(p-1)$ for equal embeddings. Both give bounded depth.
 
@@ -1656,8 +1660,10 @@ occur even over all fields. Thus the count is at most
 \[
        \frac{\log\log X}{\log(4A-1)}+O_{\alpha,p,A}(1)
 \]
-uniformly in $d$. For a global center take the maximum over
-the finitely many bad places at $A=1$ to finish \eqref{endpoint}.
+uniformly in $d$. For a global center at $A=1$, sum the local
+bounds over $v\mid p$ to cover the union of exceptional roots.
+There are at most $n_F$ summands and only finitely many bad
+primes, giving \eqref{endpoint}.
 \end{proof}
 
 The numerical limits in this proof can be read off without
@@ -1709,7 +1715,8 @@ $(\frac12\log Y)/\log p-2d_y$. Thus all pair valuations lie
 in an interval of bounded length. In $L$ the valuations are
 multiples of $1/e(L/\Q_p)$ and a residue ball splits at each
 successive level into just $|\OO_L/\mathfrak m_L|$ balls.
-Starting with the ball at the minimum pair valuation, subdivide
+For at least two points start with the ball at the minimum
+pair valuation and subdivide
 until the maximum pair valuation is exceeded. Each remaining
 ball contains at most one parameter. This gives
 $O_{\alpha,p}(1)$ points per dyadic interval. Summation gives
@@ -1951,7 +1958,8 @@ interpolation in $r$. This test leaves degree-zero quotients open.
 \begin{proof}[Proof of Theorem~\ref{E}(2)]
 Compare Taylor germs at an ordinary algebraic point away from
 branching and poles, passing to a smaller disc if necessary.
-Include all initial values of the solution matrix and primitives,
+Include initial values for the solution matrix, primitives
+and every prefix of the proposed iterated integrals, along with
 algebraic data and finitely many constants in one finitely
 generated characteristic-zero field. Embed it into $\C$ by a
 transcendence basis and algebraic extension. All Taylor coefficients
@@ -2245,7 +2253,7 @@ complex values and bound the tails before rounding.
 \begin{itemize}
 \item The scalar and matrix recurrences agree through order 99.
 The programs check 2896 formal primitive congruences and clear
-4640 tensor coefficients. The monomial spaces for $r=1,2$ have
+4640 tensor coefficients. The unrestricted spaces for $r=1,2$ have
 modular ranks 16 and 100 on opposite rays. At $r=1$ the rank
 is 16 for $\zeta=1+i$ and 10 for a real direction. Modulo 1013
 a degree-three row of order 63 is multiplied by $(X-3)^2$.

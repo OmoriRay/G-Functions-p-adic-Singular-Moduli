@@ -276,6 +276,25 @@ def moments():
     print(f"C  {tests} dyadic moment tests, q=1 through 6, {rejected} mean mutations rejected")
 
 
+def exceptional_union():
+    # At the bad prime 7 the two places of a single non-CM center
+    # can detect disjoint exceptions in the same field (d = -3).
+    p, k = 7, 12
+    assert H(-3) == (0, 1) and H(-12) == (-54000, 1)
+    # 2X(X-54000)+7^12 is primitive, irreducible and nonmonic.
+    assert 54000**2 < 2*p**k and 54000 % p
+    places = []
+    for z in (0, 54000):
+        derivative = 4*z-108000
+        x = z-p**k*pow(derivative, -1, p)
+        assert (2*x*(x-54000)+p**k) % p**(k+1) == 0
+        places.append({n for n, root in ((3, 0), (12, 54000))
+                       if p**v(x-root, p) > n})
+    assert places == [{3}, {12}]
+    assert max(map(len, places)) < len(set.union(*places)) == sum(map(len, places))
+    print("D  Two bad places, two disjoint same-field exceptions")
+
+
 def critical_paths():
     def point(h, l):
         assert 0 < h < l and h % 91 == 0 and gcd(h, l) == gcd(l, 182) == 1
@@ -371,6 +390,7 @@ if __name__ == "__main__":
     descent()
     sphere_tests()
     moments()
+    exceptional_union()
     critical_paths()
     branches()
     print("PASS: refined estimates and mutations")
