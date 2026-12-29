@@ -2,13 +2,13 @@
 
 Companion paper [v4.0.0](https://doi.org/10.5281/zenodo.25656611) supplies local results for Sections 4 and 5. Sections 2 and 3 are independent of it.
 
-Version 4.0.0, December 29, 2026.
+Version 4.1.0, December 29, 2026.
 
 **Sole responsible author** omoriray
 
 [Preprint](paper/main.pdf) | [Submission](paper/tlms-submission.pdf) | [Source](paper/main.tex)
 
-## Results in v4.0.0
+## Results in v4.1.0
 
 - **Theorem A.** For $J(-1+ip^k)$ at primes $p\equiv3\bmod4$, including 3, the sufficient bound drops from $15842$ to $7858$ on $k\log p$. The first exponents passing this integer test are 7153 at 3 and 2669 at 19. For the PNT-only integer test $13311$ they are 12117 and 4521, versus 12116 and 4521 for the unrounded margin.
 - **Eisenstein paths.** Write $\omega^2+\omega+1=0$ and $\lambda_0=-\omega^2$. For $p\ge5$ congruent to 2 modulo 3 the symmetric path $J(\lambda_0+p^k)$ admits $k\log p>7062$. The shared-singularity path $J(\lambda_0+\omega p^k)$ admits $k\log p>9512$ with a cubic denominator. The two bases cover prime classes 5, 7 and 11 modulo 12, of density $3/4$. The center may vary with the prime.

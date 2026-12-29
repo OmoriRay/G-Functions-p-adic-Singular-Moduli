@@ -3,7 +3,7 @@ message: "Please cite this preprint using the author and version below."
 title: "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds for Transcendental Local Centers"
 authors:
   - family-names: "omoriray"
-version: "4.0.0"
+version: "4.1.0"
 date-released: "2026-12-29"
 keywords:
   - "singular moduli"
@@ -24,4 +24,4 @@ preferred-citation:
     - family-names: "omoriray"
   year: 2026
   month: 12
-  notes: "Preprint v4.0.0, December 29, 2026."
+  notes: "Preprint v4.1.0, December 29, 2026."
