@@ -9,7 +9,8 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds for Transcendental Local Centers';
 const version = '5.0.0';
-const date = 'December 31, 2026';
+const isoDate = '2027-01-01';
+const date = 'January 1, 2027';
 const author = 'omoriray';
 
 function checkTree(dir) {
@@ -123,8 +124,8 @@ assert.equal(journal.source, main.source, 'Manuscript sources must be byte-ident
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.equal(metadata.title, title);
 assert.equal(metadata.version, version);
-assert.equal(metadata.publication_date, undefined, 'Draft must omit publication date');
-assert.match(metadata.description, /^Draft pending independent review\..*9330.*density 7\/8/);
+assert.equal(metadata.publication_date, isoDate);
+assert.match(metadata.description, /^For k log p.*9330.*density 7\/8/);
 assert.deepEqual(metadata.creators, [{ name: author }]);
 assert(metadata.keywords.includes('ternary quadratic forms'));
 const readme = read('README.md').split(/\r?\n/);
@@ -132,12 +133,12 @@ assert.equal(readme[0], '# ' + title);
 assert(readme[2].includes('https://doi.org/10.5281/zenodo.25656611'));
 assert.equal(readme[4], 'Version ' + version + ', ' + date + '.');
 assert.equal(readme[6], '**Sole responsible author** ' + author);
-assert.match(readme.join('\n'), /pending independent review.*\n[\s\S]*9330[\s\S]*density \$7\/8\$/);
+assert.match(readme.join('\n'), /independent AI review.*\n[\s\S]*9330[\s\S]*density \$7\/8\$/);
 const cff = read('CITATION.cff').replaceAll('\r\n', '\n');
 assert.deepEqual(cff.match(/^ *title:.*$/gm), ['title: "' + title + '"', '  title: "' + title + '"']);
 assert.deepEqual(cff.match(/^ *version:.*$/gm), ['version: "' + version + '"']);
-assert.doesNotMatch(cff, /^ *date-released:/m);
-assert.deepEqual(cff.match(/^ *notes:.*$/gm), ['  notes: "Draft v' + version + ', ' + date + '. Pending independent review."']);
+assert.deepEqual(cff.match(/^ *date-released:.*$/gm), ['date-released: "' + isoDate + '"']);
+assert.deepEqual(cff.match(/^ *notes:.*$/gm), ['  notes: "Preprint v' + version + ', ' + date + '."']);
 assert.match(cff, /^abstract: ".*9330.*density 7\/8/m);
 assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
   ['authors:\n  - family-names: "' + author + '"\n', '  authors:\n    - family-names: "' + author + '"\n']);

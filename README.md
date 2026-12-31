@@ -2,13 +2,13 @@
 
 Companion paper [v4.0.0](https://doi.org/10.5281/zenodo.25656611) supplies local results for Sections 4 and 5. Sections 2 and 3 are independent of it.
 
-Version 5.0.0, December 31, 2026.
+Version 5.0.0, January 1, 2027.
 
 **Sole responsible author** omoriray
 
 [Preprint](paper/main.pdf) | [Submission](paper/tlms-submission.pdf) | [Source](paper/main.tex)
 
-**Local draft pending independent review.** No v5 release or priority claim is made. The dates in the manuscript and here identify the draft. Release dates in the citation and deposit metadata are left unset.
+The discriminant $-8$ extension underwent independent AI review across accounts. The computational checks cover finite cases. This preprint has not undergone formal peer review.
 
 ## New in v5.0.0
 
@@ -56,6 +56,6 @@ python -B scripts/verify_v5_minus8.py
 
 The Fourier and theta computations agree on 180 class polynomials with 953 roots. The threshold grid tests strict inequalities, including ties and reversed depths below the level cutoff. The refined tests include 18 quadratic-ray rank checks, 95700 weighted convolution entries, 18 mixed CM lifts, 16807 completions of squares, 84 moment comparisons, 98 rational conic steps and 36 commutator checks. The fourth suite checks the rational Eisenstein system, seven cutoff intervals, symmetric rows and asymmetric controls, CM signs and lifted isogeny quotients. These finite tests do not certify the general proofs.
 
-The fifth suite checks the quotient and both primitive expansions, six special fibers, the two roots of discriminant $-20$ modulo $13^{14}$, Taylor and variable denominators, restricted ranks and rational cutoff intervals. Coincident rays reduce ranks 8 and 34 to 4 and 9. Reversing the sign or swapping the coefficients breaks each matched local congruence. The norm search tests compatibility only.
+The fifth suite checks the quotient and both primitive expansions, six special fibers, the reductions modulo $13^{14}$ of both $13$-adic roots of $H_{-20}$, Taylor and variable denominators, restricted ranks and rational cutoff intervals. Coincident rays reduce ranks 8 and 34 to 4 and 9. Reversing the sign or swapping the coefficients breaks each matched local congruence. The norm search tests compatibility only.
 
 CI also compares the rebuilt page commands with the committed PDFs.
