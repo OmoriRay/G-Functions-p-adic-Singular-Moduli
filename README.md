@@ -2,13 +2,23 @@
 
 Companion paper [v4.0.0](https://doi.org/10.5281/zenodo.25656611) supplies local results for Sections 4 and 5. Sections 2 and 3 are independent of it.
 
-Version 4.1.0, December 29, 2026.
+Version 5.0.0, December 31, 2026.
 
 **Sole responsible author** omoriray
 
 [Preprint](paper/main.pdf) | [Submission](paper/tlms-submission.pdf) | [Source](paper/main.tex)
 
-## Results in v4.1.0
+**Local draft pending independent review.** No v5 release or priority claim is made. The dates in the manuscript and here identify the draft. Release dates in the citation and deposit metadata are left unset.
+
+## New in v5.0.0
+
+At the CM base of discriminant $-8$ and invariant $8000$, take $p>7$ with $p\equiv5,7\bmod8$. Put $s=\sqrt{-2}\,p^k$ and $q(u)=u^2+4u+2$. For $k\log p>9330$, Theorem A gives a non-CM center $\alpha=32(q(s)+8)^3/q(s)^2$ with $R_p(z;\alpha)\ll_{p,k}1+\log|D_z|$ for every singular modulus, in either embedding. The first exponent passing this integer test at 13 is 3638.
+
+The three prime conditions together cover **density $7/8$**. The new class is $13\bmod24$. Only $1\bmod24$ is missing among units. The center can depend on the prime. Theorem B and the isogeny obstruction of Theorem E also apply within this family.
+
+The proof removes the pole of the second primitive before applying the degree-two endomorphism. Opposite rays give independent continuations and an even quartic denominator. The sufficient cutoff 9334 at $\delta=1/6$, $\kappa=4$ improves to 9330 at $\delta=17/100$, $\kappa=2$. Varying $\delta$ alone at the latter costs cannot give a ceiling of 9329. The optimal depth threshold is unknown.
+
+## Other results
 
 - **Theorem A.** For $J(-1+ip^k)$ at primes $p\equiv3\bmod4$, including 3, the sufficient bound drops from $15842$ to $7858$ on $k\log p$. The first exponents passing this integer test are 7153 at 3 and 2669 at 19. For the PNT-only integer test $13311$ they are 12117 and 4521, versus 12116 and 4521 for the unrounded margin.
 - **Eisenstein paths.** Write $\omega^2+\omega+1=0$ and $\lambda_0=-\omega^2$. For $p\ge5$ congruent to 2 modulo 3 the symmetric path $J(\lambda_0+p^k)$ admits $k\log p>7062$. The shared-singularity path $J(\lambda_0+\omega p^k)$ admits $k\log p>9512$ with a cubic denominator. The two bases cover prime classes 5, 7 and 11 modulo 12, of density $3/4$. The center may vary with the prime.
@@ -34,15 +44,18 @@ node scripts/ascii-pdf.mjs
 node .github/check.mjs
 ~~~
 
-The checker reads both TeX logs, compares the PDF page commands and metadata, checks byte equality of the TeX sources and runs all four Python programs. To run the arithmetic checks separately, keep the scripts together and use
+The checker reads both TeX logs, compares the PDF page commands and metadata, checks byte equality of the TeX sources and runs all five Python programs. To run the arithmetic checks separately, keep the scripts together and use
 
 ~~~powershell
 python -B scripts/verify_gfunction_bounds.py
 python -B scripts/verify_averages_and_thresholds.py
 python -B scripts/verify_refinements.py
 python -B scripts/verify_v4_eisenstein_and_symmetric.py
+python -B scripts/verify_v5_minus8.py
 ~~~
 
 The Fourier and theta computations agree on 180 class polynomials with 953 roots. The threshold grid tests strict inequalities, including ties and reversed depths below the level cutoff. The refined tests include 18 quadratic-ray rank checks, 95700 weighted convolution entries, 18 mixed CM lifts, 16807 completions of squares, 84 moment comparisons, 98 rational conic steps and 36 commutator checks. The fourth suite checks the rational Eisenstein system, seven cutoff intervals, symmetric rows and asymmetric controls, CM signs and lifted isogeny quotients. These finite tests do not certify the general proofs.
+
+The fifth suite checks the quotient and both primitive expansions, six special fibers, the two roots of discriminant $-20$ modulo $13^{14}$, Taylor and variable denominators, restricted ranks and rational cutoff intervals. Coincident rays reduce ranks 8 and 34 to 4 and 9. Reversing the sign or swapping the coefficients breaks each matched local congruence. The norm search tests compatibility only.
 
 CI also compares the rebuilt page commands with the committed PDFs.

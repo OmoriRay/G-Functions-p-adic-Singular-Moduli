@@ -8,9 +8,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds for Transcendental Local Centers';
-const version = '4.1.0';
-const date = 'December 29, 2026';
-const isoDate = '2026-12-29';
+const version = '5.0.0';
+const date = 'December 31, 2026';
 const author = 'omoriray';
 
 function checkTree(dir) {
@@ -60,13 +59,19 @@ function checkPaper(path) {
   assert.deepEqual(keys.filter(k => !cites.includes(k)), [], 'Uncited entries in ' + path);
   assert.equal(matches(/\\begin\{(theorem)\}/g).length, 5);
   assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([A-Z])\}/g), ['A', 'B', 'C', 'D', 'E']);
-  for (const label of ['cut', 'margin', 'many', 'moments', 'sphere', 'binary', 'attain', 'isometry', 'step']) {
+  for (const label of ['cut', 'margin', 'many', 'moments', 'sphere', 'binary', 'attain', 'isometry', 'step',
+    'eightpath', 'eightpf', 'eightphi', 'eightprimitive', 'eightline', 'eightsmall', 'eightradii', 'eightrec', 'eightden']) {
     assert(labels.includes(label), 'Missing result ' + label + ' in ' + path);
   }
   assert.match(tex, /\\label\{cut\}\s*k\\log p>7858\s*\./);
   assert.match(tex, /k\\log p>1431030/);
   assert.match(tex, /k\\log p>7062\\quad\(\\zeta=1\)/);
   assert.match(tex, /k\\log p>9512\\quad\(\\zeta=\\omega\)/);
+  assert.match(tex, /\\label\{eightcut\}\s*k\\log p>9330\s*\./);
+  assert.match(tex, /have natural density \$7\/8\$/);
+  assert.match(tex, /9329\.69554<T\(17\/100\)<9329\.69555/);
+  assert.match(tex, /D_0=Q\(X\)Q\(-X\)=1\+6X\^2\+X\^4/);
+  assert.match(tex, /4\\bar b B\(s\)A\(\\bar s\)\+4bA\(s\)B\(\\bar s\)/);
   const chapters = tex.split(/^\\section\{/m);
   assert.equal(chapters.length, 6);
   assert.doesNotMatch(chapters.slice(2, 4).join(''), /\\cite(?:\[[^\]]*\])?\{[^}]*\bcomp\b|\[7\]/);
@@ -118,7 +123,8 @@ assert.equal(journal.source, main.source, 'Manuscript sources must be byte-ident
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.equal(metadata.title, title);
 assert.equal(metadata.version, version);
-assert.equal(metadata.publication_date, isoDate);
+assert.equal(metadata.publication_date, undefined, 'Draft must omit publication date');
+assert.match(metadata.description, /^Draft pending independent review\..*9330.*density 7\/8/);
 assert.deepEqual(metadata.creators, [{ name: author }]);
 assert(metadata.keywords.includes('ternary quadratic forms'));
 const readme = read('README.md').split(/\r?\n/);
@@ -126,18 +132,20 @@ assert.equal(readme[0], '# ' + title);
 assert(readme[2].includes('https://doi.org/10.5281/zenodo.25656611'));
 assert.equal(readme[4], 'Version ' + version + ', ' + date + '.');
 assert.equal(readme[6], '**Sole responsible author** ' + author);
+assert.match(readme.join('\n'), /pending independent review.*\n[\s\S]*9330[\s\S]*density \$7\/8\$/);
 const cff = read('CITATION.cff').replaceAll('\r\n', '\n');
 assert.deepEqual(cff.match(/^ *title:.*$/gm), ['title: "' + title + '"', '  title: "' + title + '"']);
 assert.deepEqual(cff.match(/^ *version:.*$/gm), ['version: "' + version + '"']);
-assert.deepEqual(cff.match(/^date-released:.*$/gm), ['date-released: "' + isoDate + '"']);
-assert.deepEqual(cff.match(/^ *notes:.*$/gm), ['  notes: "Preprint v' + version + ', ' + date + '."']);
+assert.doesNotMatch(cff, /^ *date-released:/m);
+assert.deepEqual(cff.match(/^ *notes:.*$/gm), ['  notes: "Draft v' + version + ', ' + date + '. Pending independent review."']);
+assert.match(cff, /^abstract: ".*9330.*density 7\/8/m);
 assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
   ['authors:\n  - family-names: "' + author + '"\n', '  authors:\n    - family-names: "' + author + '"\n']);
 console.log('ASCII, metadata and edition sync passed');
 
 assert.match(metadata.description, /OpenAI Codex.*Section 1\.1/);
 for (const file of ['verify_gfunction_bounds.py', 'verify_averages_and_thresholds.py', 'verify_refinements.py',
-  'verify_v4_eisenstein_and_symmetric.py']) {
+  'verify_v4_eisenstein_and_symmetric.py', 'verify_v5_minus8.py']) {
   const result = spawnSync('python', ['-B', 'scripts/' + file], { stdio: 'inherit' });
   if (result.error) throw result.error;
   assert.equal(result.status, 0, file + ' failed');

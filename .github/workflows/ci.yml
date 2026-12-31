@@ -24,9 +24,10 @@ jobs:
             fi
           done
           node scripts/ascii-pdf.mjs
-      - name: Verify files and confirm the v4 suite ran
+      - name: Verify files and confirm both extension suites ran
         shell: bash
         run: |
           set -eo pipefail
           node .github/check.mjs --compare-head | tee "$RUNNER_TEMP/check.log"
           grep -Fx 'verify_v4_eisenstein_and_symmetric.py exit 0' "$RUNNER_TEMP/check.log"
+          grep -Fx 'verify_v5_minus8.py exit 0' "$RUNNER_TEMP/check.log"

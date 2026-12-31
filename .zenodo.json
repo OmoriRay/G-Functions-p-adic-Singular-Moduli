@@ -2,14 +2,13 @@
   "title": "Pointwise p-adic Approximation of Singular Moduli via G-Functions, Full Orbit Averages, and Sharp Thresholds for Transcendental Local Centers",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "4.1.0",
-  "publication_date": "2026-12-29",
+  "version": "5.0.0",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "For k log p above 7858 we bound singular modulus depths at J(-1+i p^k) logarithmically in the absolute discriminant for primes 3 modulo 4. At the Eisenstein base the symmetric and cubic paths have sufficient cutoffs 7062 and 9512 for primes at least five congruent to 2 modulo 3. Together the families cover primes of density 3/4. A restricted Pade determinant controls a minimum across primes and gives an obstruction to isogeny pullback. We prove effective root-weighted averages and uniform moment bounds. Transcendental local centers attain the exceptional count orders in one quadratic field. The single marked coordinate is transcendental over fields of iterated integrals on finite covers. omoriray is the sole responsible author. OpenAI Codex assisted with mathematical development, English drafting and revision, internal proof review and computational verification. Section 1.1 describes the methodology and the limits of the finite checks.",
+  "description": "Draft pending independent review. For k log p above 7858 we bound singular modulus depths at J(-1+i p^k) logarithmically in the absolute discriminant for primes 3 modulo 4. At the Eisenstein base the symmetric and cubic paths have sufficient cutoffs 7062 and 9512 for primes at least five congruent to 2 modulo 3. At discriminant -8 the sufficient cutoff is 9330 for inert primes above seven. Together the three bases cover primes of density 7/8 with centers allowed to vary by prime. A restricted Pade determinant controls a minimum across primes and gives an obstruction to isogeny pullback. We prove effective root-weighted averages and uniform moment bounds. Transcendental local centers attain the exceptional count orders in one quadratic field. The single marked coordinate is transcendental over fields of iterated integrals on finite covers. omoriray is the sole responsible author. OpenAI Codex assisted with mathematical development, English drafting and revision, internal proof review and computational verification. Section 1.1 describes the methodology and the limits of the finite checks.",
   "keywords": [
     "singular moduli",
     "p-adic approximation",

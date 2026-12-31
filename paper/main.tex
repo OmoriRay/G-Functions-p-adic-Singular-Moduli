@@ -40,7 +40,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title[Pointwise approximation of singular moduli]{Pointwise $p$-adic Approximation of Singular Moduli via $G$-Functions, Full Orbit Averages, and Sharp Thresholds for Transcendental Local Centers}
 \author{omoriray}
-\date{December 29, 2026 (v4.1.0)}
+\date{December 31, 2026 (v5.0.0)}
 \subjclass[2020]{Primary 11G15, 11J61; Secondary 11J91, 11R52}
 \keywords{Singular moduli, $p$-adic approximation, $G$-functions,
 Picard--Fuchs equations, complex multiplication, ternary quadratic forms}
@@ -53,7 +53,10 @@ when $k\log p>7858$. At $j=0$ and $p\ge5$ inert in the
 Eisenstein field, the shifts from $-\omega^2$ by
 $p^k$ and $\omega p^k$ suffice for $k\log p>7062$ and
 $k\log p>9512$, respectively, with $\omega$ a primitive cube root.
-Together the families cover primes of density $3/4$.
+At the base $j=8000$ of discriminant $-8$ a quadratic path
+suffices for $k\log p>9330$ at primes $p>7$ inert in
+$\Q(\sqrt{-2})$. Together the three bases cover primes of
+density $7/8$, allowing the center to depend on the prime.
 A restricted Pad\'e determinant with symmetry on opposite
 rays controls a minimum at several primes and extends the
 bounds to fixed isogenous targets.
@@ -156,6 +159,17 @@ Here $s$ is the parameter of a rational model. We call $\zeta=1$
 the symmetric path and $\zeta=\omega$ the cubic path, referring
 to the degree of the common denominator below.
 
+At the base of discriminant $-8$ put $K=K_0=\Q(\tau)$ with
+$\tau^2=-2$ (throughout, $\tau$ is local to its family). Take
+$p>7$ inert in $K$, equivalently $p\equiv5,7\bmod8$, and
+$t\in\Q^\times$ with $k_p>0$ as before. Set
+\begin{equation}\label{eightpath}
+ q(u)=u^2+4u+2,\qquad j(u)=32\frac{(q(u)+8)^3}{q(u)^2},
+ \qquad \alpha=j(s),\quad s=\tau t .
+\end{equation}
+Here $\zeta=\tau$ and $L=\log(1+\sqrt2)$ comes from the
+nearest complex singularity in the variable $t$.
+
 \begin{theorem}\label{A}
 For $t=p^k$, $k\ge1$, assume the prime conditions above and
 the indicated sufficient bound. At the Gaussian base with $\zeta=i$
@@ -168,12 +182,16 @@ At the Eisenstein base take
  k\log p>7062\quad(\zeta=1),\qquad
  k\log p>9512\quad(\zeta=\omega).
 \end{equation}
+At discriminant $-8$ take
+\begin{equation}\label{eightcut}
+ k\log p>9330 .
+\end{equation}
 Then $\alpha$ is non-CM and, for either embedding and every
 singular modulus $z$,
 \begin{equation}\label{point}
                   R_p(z;\alpha)\ll_{p,k}1+\log |D_z|.
 \end{equation}
-The same conclusions hold for either family with general admissible
+The same conclusions hold for each family with general admissible
 data and $\mathcal E>0$ in \eqref{margin} for $S=\{p\}$, with the
 constant depending on $p,\zeta,t$.
 In particular at the Gaussian base for $\zeta=\sqrt{-a}$, $t=p^k$ and
@@ -184,12 +202,14 @@ such fixed prime.
 The bound extends to every fixed isogenous target, even when
 $p$ divides the degree, with the constant allowed to depend on
 the center, prime and isogeny.
-The primes admitting at least one of these supersingular bases
-have natural density $3/4$.
+The primes satisfying at least one of the three prime conditions
+have natural density $7/8$.
 \end{theorem}
 
 The center and exponent may vary with the prime. This density
 makes no assertion about a fixed non-CM curve.
+The new class is $13\bmod24$. The invariant $8000$ is the
+base of the deformation, never the claimed non-CM center.
 At the Gaussian base $1+i$ is allowed, as is $\sqrt{-2}$ at $7$.
 The argument for these nine fields uses no class number input. At $p=19$ an
 explicit isogenous target on the Gaussian ray reduces to the
@@ -197,7 +217,7 @@ nonelliptic value $7$.
 
 Fix one family and direction for a finite nonempty set $S$ of
 admissible primes. Let $\rho=5/2$ at the Gaussian base and
-$\rho=2$ at the Eisenstein base. Use $g_D=4$ except that the
+$\rho=2$ at the other two bases. Use $g_D=4$ except that the
 cubic path also allows $g_D=3$. Take $\theta=1$, or $\theta=1/2$
 when $\bar s=-s$ (opposite rays), and $\kappa=2$ or the weaker
 $4$. For rational $0<\delta<1$ put
@@ -527,6 +547,54 @@ from the same base is $-\omega^2t$. Merely multiplying the linear
 coefficient in a short Weierstrass model by a cube root of unity
 would leave the invariant unchanged.
 
+\subsection{The family at discriminant minus eight}
+Use the model and ordered basis
+\[
+ E_u:\ y^2=(x-u)q(x),\qquad \Omega=dx/(2y),\quad \eta=(x+1)\Omega .
+\]
+Here $c_4=16(q(u)+8)$ and $\Delta=128q(u)^2$, giving
+\eqref{eightpath}. Write $a=-2-\sqrt2$, $h=2\sqrt2$.
+Putting $x=a+hX$, $y=h^{3/2}Y_c$ gives the Legendre parameter
+$\lambda=(u-a)/h$, with $d_\lambda=q(u)/8$. Thus if $F$ is
+the Legendre matrix based at $-a/h$,
+\[
+ Y(u)=T F(u/h)T^{-1},\qquad
+ T=\begin{pmatrix}1&0\\a+1&h\end{pmatrix}.
+\]
+The common differential factor $h^{-1/2}$ cancels. With $r=x-u$
+we have $d_x(y/r)=(r-q(u)/r)\Omega$. Differentiation at fixed
+$x$ gives $(1,x+1)^t\Omega/(2r)$, hence the system
+\begin{equation}\label{eightpf}
+ Y'=\frac1{2q(u)}
+ \begin{pmatrix}-u-1&1\\2u+1&u+1\end{pmatrix}Y,\qquad Y(0)=I .
+\end{equation}
+The omitted exact column is
+$-(1,u+1)^t d_x(y/r)/(2q(u))$. In particular $\det Y=1$
+and $AB'-A'B=1/(2q(u))$. At $r=w^2$ take
+$y=w\sqrt{q(u+w^2)}$. The two differentiated forms have
+primitive principal parts $-(1,u+1)^t/(2w\sqrt{q(u)})$,
+exactly those of the displayed correction after integration.
+
+At infinity take $x=v^{-2}$ and
+$y=-v^{-3}\sqrt{(1-uv^2)(1+4v^2+2v^4)}$ with constant
+square root one. The primitives with zero constant terms start
+with $v$ and $-1/v$, respectively, and are odd.
+Here $y/r=-v^{-1}\sqrt{(1+4v^2+2v^4)/(1-uv^2)}$.
+Consequently integration of the differentiated forms at fixed
+$v$ gives the matrix in \eqref{eightpf} applied to the primitive
+column, minus $(1,u+1)^t y/(2q(u)r)$. Its pole cancels
+the contribution from $-1/v$ and oddness fixes both constants.
+The Legendre uniformizer at infinity is
+$h^{1/2}v(1-av^2)^{-1/2}$, an integral odd substitution
+with integral inverse at every odd place after finite extension.
+This preserves the normalization, including the principal part
+after the basis change. Lemma~\ref{reduction} therefore gives
+\eqref{classes}, the $2m$ bound at good odd places and genuine
+$G$-functions. In particular a marked lift with the same ordered
+roots on reduction returns to this family by $u=a+h\lambda$.
+The fixed roots are distinct modulo every odd prime and are
+disjoint from the moving root throughout the zero disc.
+
 \subsection{Pullback on a quotient}
 The point of taking classes is that an endomorphism of the
 special fiber acts even when it does not lift to the chosen curve.
@@ -587,7 +655,7 @@ in the indicated span. Subtracting the integer action proves the
 claim for every endomorphism.
 \end{proof}
 
-\subsection{Specialization at the two bases}
+\subsection{Specialization and the conjugate eigenline}
 We use the classical good-reduction specialization of Deuring.
 After finite extension a homomorphism of generic fibers extends
 uniquely to the elliptic schemes by the N\'eron mapping property
@@ -603,7 +671,28 @@ At the Eisenstein base cubing permutes $\F_p$, so the character
 sum for \eqref{rational} at zero also vanishes. Both reductions
 are supersingular with Frobenius $\pi^2=-p$. In the second case
 $\omega$ acts by $X\mapsto\omega X$, fixing $Y_c$.
-In either case $\pi a=\bar a\pi$ for $a\in K_0$. The rational
+At discriminant $-8$ the endomorphism at $u=0$ is
+\begin{equation}\label{eightphi}
+ \phi(x,y)=\left(\frac{x+4+2/x}{\tau^2},
+              \frac{y(1-2/x^2)}{\tau^3}\right).
+\end{equation}
+Substitution verifies the equation. The map extends on the
+smooth projective curve and fixes infinity, hence is a
+homomorphism. Its first coordinate has poles of order two
+at infinity and $(0,0)$ only. Thus its degree is two and these
+points form its kernel. Translation by $(0,0)$ sends $x$ to
+$2/x$ and $y$ to $-2y/x^2$, fixing both outputs. The other
+two nonzero points of order two map to $(0,0)$. These checks
+hold also in odd characteristic. In characteristic zero
+$\phi^*\Omega=\tau\Omega$, so $\phi^2=[-2]$ by injectivity
+of the tangent action. This gives the full order $\Z[\tau]$
+since it is maximal. The identity specializes, and at the
+inert primes Frobenius conjugates the formula to $-\phi$.
+Thus $\pi^2$ commutes with $\phi$ but $\pi$ does not.
+The Frobenius polynomial forces trace zero, so again
+$\pi^2=-p$ and the reduction is supersingular.
+
+In all three cases $\pi a=\bar a\pi$ for $a\in K_0$. The rational
 endomorphisms are exactly $K_0\oplus K_0\pi$. Indeed $\pi$ does
 not commute with $K_0$, and the rank is at most four. To see the
 bound, five independent endomorphisms with coefficients from
@@ -617,10 +706,31 @@ In the rational uniformizer $v$ (called $u$ at the Gaussian
 base), set $e_1=\pi^*e_0=[L_0(v^p)]$. Lemma~\ref{quotient}
 applies in particular to $\pi+1$ of degree $p+1$. Thus $e_1$
 is in the two-primitive span and is nonzero since
-$(\pi^*)^2=-p$. The automorphism with multiplier $i$ or $\omega$
-acts by that multiplier on $v$, hence on $e_0$, and by its
-conjugate on both $e_1$ and $[H_0]$. These distinct eigenvalues
-give independence and force
+$(\pi^*)^2=-p$. The operator with multiplier
+$i,\omega$ or $\tau$ acts by that multiplier on $e_0$ and by
+its conjugate on $e_1$ by contravariance. Thus the two classes
+are independent and span the entire two-primitive space.
+In the first two models the automorphism scales $v$ and acts
+on $[H_0]$ by the conjugate multiplier.
+
+For \eqref{eightphi}, $d(y/x)=(x-2/x)\Omega$ gives
+\[
+ \phi^*\eta=-\tau\eta-\tau^{-1}d(y/x).
+\]
+Put $g=(1+4v^2+2v^4)^{1/2}$. Then $y/x=-g/v$ and
+$\phi(v)=\tau v/g$ with the sign fixed by the differential.
+Integration gives $L_0(\phi(v))=\tau L_0(v)$ and
+$H_0(\phi(v))=-\tau H_0(v)+g/(\tau v)$ with zero constants
+by oddness. The latter pole has coefficient
+$\tau+1/\tau=-1/\tau$. For the pole-free representative
+$H_0^+=H_0+1/v$ we obtain exactly
+\begin{equation}\label{eightprimitive}
+ H_0^+(\phi(v))+\tau H_0^+(v)=\frac{2(g-1)}{\tau v}.
+\end{equation}
+The right side is integral at the selected primes. Substitution
+by this integral lift computes the action on $[H_0]$ since
+that class is already in the span of logarithm pullbacks.
+Thus in every case the conjugate eigenline gives
 \begin{equation}\label{special}
  [H_0]=\gamma e_1,\qquad \gamma\in\Q_p^\times .
 \end{equation}
@@ -786,6 +896,52 @@ non-CM, distinct and locally quadratic at the inert prime $p$.
 Bidirectional monicity of modular polynomials precludes any
 isogeny between them, even below the height cutoffs.
 
+\subsection{Elimination at discriminant minus eight}
+We have $j(0)=8000$ and
+$j'=32(q+8)^2(q-16)q'/q^3$, with $j'(0)=-22400$.
+The excluded primes $2,5,7$ divide this derivative.
+For our primes $j$ is an isometry on the zero disc by its
+integral expansion with unit linear term. In particular the
+two centers are locally quadratic conjugates and $e_s=0$.
+If $R=R_p(z;\alpha)>k_p\log p$, Hensel lifting after clearing
+the unit denominator gives $j(x)=z$ with
+$v_p(x-s)=R/\log p$, including $x=s$ at equality of values.
+Thus $v_p(x)=k_p$. By \eqref{eightpf},
+$A_1=-1/4$, $B_1=1/4$. As $2n<p^{n-1}$ for $n\ge2$,
+both functions are $1$-Lipschitz on $v_p(u)\ge1$,
+$A(x)$ is a unit and $v_p(B(x))=k_p$.
+
+Specialize $\sqrt D$ on this good marked lift. Its trace is zero,
+so its image has the form $a\tau+b\pi$, $b=b_0+b_1\tau$,
+with rational coordinates and
+\[
+ N=2a^2+p(b_0^2+2b_1^2).
+\]
+Traces against $\tau,\pi,\tau\pi$ are $-4a,-2pb_0,-4pb_1$,
+all integral. The nonzero norm terms have valuations
+$2v_p(a)$ and $1+2\min_i v_p(b_i)$ by inertness, hence cannot
+cancel. Each is integral at $p$, so $4b,4\bar b\in\OO_K$ and
+$|b|\le\sqrt{N/p}$. The logarithm pulls back under the lifted
+operator by its tangent multiplier $\rho$, $\rho^2=-N$.
+Its class has column $(A(x),\gamma B(x))^t$ by
+\eqref{classes} and \eqref{special}. Both coordinates are
+nonzero, so $b=0$ is impossible by the distinct diagonal entries.
+
+For even $v_p(N)$ the quotient $N/(2a^2)$ is a principal unit
+and $\rho\in\tau\Q_p^\times$. Otherwise $\Q_p(\rho)$ is
+ramified and disjoint from $\Q_p(\tau)$. In either case extend
+simultaneous negation to a local automorphism $\sigma$ as in
+Lemma~\ref{conjugation}. The second row reads
+$(\rho+a\tau)\gamma B(x)=bA(x)$. Conjugating and eliminating
+the scalar gives
+\begin{align}
+ \bar b B(x)A(x^\sigma)+bA(x)B(x^\sigma)&=0,\label{eightline}\\
+ |4\bar b B(s)A(\bar s)+4bA(s)B(\bar s)|_p
+ &\le\exp(-R).\label{eightsmall}
+\end{align}
+Indeed $s^\sigma=\bar s$ and the Lipschitz bound applies to
+both factors at both arguments.
+
 \section{A value estimate and its applications}\label{pade}
 
 \subsection{Independent continuations}
@@ -798,7 +954,8 @@ first columns together. If the left column degrees are
 $(j,r-j)$ the right ones are $(r-j,j)$. There are
 $(j+1)^2(r-j+1)^2$ choices since each column has two entries.
 This gives $d_*=8,34$ for $r=1,2$, respectively.
-Left multiplication in \eqref{pf} or \eqref{eispf} preserves each column,
+Left multiplication in \eqref{pf}, \eqref{eispf} or
+\eqref{eightpf} preserves each column,
 so differentiation closes on exactly the indicated space.
 Evaluation will always be at the single rational argument $t$.
 
@@ -828,7 +985,10 @@ For the Gaussian family the finite sets $\{1,2\}/\zeta$ and
 $\{1,2\}/\bar\zeta$ are disjoint since the quotient of directions
 has modulus one and differs from one. For the symmetric Eisenstein
 path the sets $\{\omega^2,-\omega\}$ and their negatives are
-disjoint. Loops on one side act trivially on the other.
+disjoint. At discriminant $-8$ the two sets are
+$\{i(\sqrt2-1),i(\sqrt2+1)\}$ and its negative, up to exchanging
+sides, by the affine Legendre change. Loops on one side act
+trivially on the other.
 
 On the cubic path the left endpoints over $0,1$ are $\omega,-1$
 and the right endpoints are $-1,\omega^2$. Choose the connecting
@@ -875,6 +1035,10 @@ For either Eisenstein path in the variable $t$,
 The weighted product is $1/4$. In the parameter $u$ of
 \eqref{rational} the radii are divided by $|\tau|_v$, so
 $R_3=\sqrt3$ and $R_\infty=1/\sqrt3$.
+At discriminant $-8$ in the variable $t$ they are
+\begin{equation}\label{eightradii}
+ R_\infty=\sqrt2-1,\qquad R_l=1\ (l\text{ odd}),\qquad R_2=1/4 .
+\end{equation}
 \end{lemma}
 \begin{proof}
 Complex analyticity up to the nearest singularity and
@@ -901,6 +1065,31 @@ the odd part there with $m+v_2(m!)\le2m$. At the Eisenstein
 base $D=-1$, so the first component for even $n$ is one modulo
 two, giving exact loss $n+v_2(n!)$ along this subsequence.
 Its slope is two, proving \eqref{eisradii}.
+
+For \eqref{eightpf} use $u=\tau X$ and
+$Q=q(\tau X)/2=1+2\tau X-X^2$. At odd places both roots
+are units. The same singularity argument at the nearest root
+gives the asserted complex and odd radii. A first row $f$
+satisfies $(Qf')'-f/4=0$ and the second row is
+$(4Q/\tau)f'+(1+\tau X)f$. At a variable starting point $X$,
+use identity initial matrix and put $C_n=(2Q)^n n!a_n$ for
+the first-row Taylor coefficients in the increment. Then
+$C_0=(1,0)$, $C_1=(\tau/2)(-1-\tau X,1)$ and
+\begin{equation}\label{eightrec}
+ C_{n+1}=-2nQ'C_n+(2n-1)^2Q C_{n-1}\qquad(n\ge1).
+\end{equation}
+Indeed the coefficients of the two preceding Taylor terms in
+the scalar equation are $n^2Q'$ and $-(n-1/2)^2$.
+Substitution into the second row gives with the same scaling
+$(1+\tau X)C_n+\tau(2n-1)Q C_{n-1}$ for $n\ge1$.
+Thus twice both scaled rows are integral polynomials. Since
+$n+v_2(n!)+1\le2n$ for $n\ge1$, the divided operators times
+$Q^n$ cost at most $2^{2n}$ at two, also on the conjugate ray.
+At zero the recurrence becomes
+$C_{n+1}=-4\tau n C_n+(2n-1)^2C_{n-1}$. The first component
+at even indices is a unit modulo $\tau$, since $2C_n$ is
+integral. This attains loss $n+v_2(n!)$ and proves
+\eqref{eightradii}.
 
 Return to the Gaussian base.
 At two, for $f=\sum a_ns^n$ in the first row, \eqref{scalar} gives
@@ -938,14 +1127,18 @@ multiples of $a_n,a_{n-1}$.
 
 \subsection{Divided differential operators}
 Write $f_r'=G f_r$ and
-take $D_0$ to be the product of the two Legendre quadratics
-$d_\lambda$ in $X$. For the symmetric Eisenstein path this is
+at the Gaussian and Eisenstein bases take $D_0$ to be the
+product of the two Legendre quadratics $d_\lambda$ in $X$. For the symmetric Eisenstein path this is
 $X^4+X^2+1$. On the cubic path the quadratics are unit multiples
 of $(X+1)(X-\omega)$ and $(X+1)(X-\omega^2)$. We may instead
 take their least common multiple
 \[
  D_0=(X+1)(X^2+X+1).
 \]
+At discriminant $-8$ use
+\begin{equation}\label{eightden}
+ D_0=Q(X)Q(-X)=1+6X^2+X^4 .
+\end{equation}
 In all cases $c_D=g_D-1=\deg D_0-1$ and $D_0(0)$ is a unit
 at the selected primes. Differentiate the $2r$ factors separately
 using their respective systems and the chain rule.
@@ -953,13 +1146,13 @@ Let $G_j$ give the $j$th
 divided derivative of an arbitrary solution, $G_0=I$, and
 $V_j=D_0^jG_j$. Use the maximum over rows of the sum of
 complex absolute values of all polynomial coefficients.
-Set $U=|\zeta|\ge1$ and
+Set $U=\exp L\ge1$ and
 \[
  \mathcal L_r(j)=\prod_{a=1}^{2r}
  L_0(\lfloor j/a\rfloor),\qquad
  L_0(m)=\operatorname{lcm}(1,\ldots,m),\quad L_0(0)=1.
 \]
-Use $C_0=1$ for the Gaussian base and $C_0=9^{2r}$ otherwise.
+Use $C_0=9^{2r}$ at the Eisenstein base and $C_0=1$ otherwise.
 
 \begin{lemma}\label{sizes}
 The matrices $V_j$ have degree at most $c_D j$ and
@@ -981,7 +1174,11 @@ Thus $\|D_0G\|_1\le24rU^4$. For the Eisenstein base the
 quadratics have norm at most four, the remaining linear factor
 in the cubic case at most two. The Legendre numerator including
 the chain factor has norm at most two and $T,T^{-1}$ have norms
-at most two and three. Hence $\|D_0G\|_1\le96r$. In each
+at most two and three. Hence $\|D_0G\|_1\le96r$.
+For \eqref{eightden} each numerator includes $\tau/4$ and
+has row norm at most $(\sqrt2/4)(2+3\sqrt2)<3$.
+The opposite quadratic has norm $2+2\sqrt2<5$, so the sum
+costs at most $30r$. In each
 case $\deg(D_0G)\le c_D$. The recurrence
 \[
  (j+1)V_{j+1}=D_0 V_j'-jD_0'V_j+V_jD_0G
@@ -996,7 +1193,15 @@ $D_0^{n_i}$ up to a unit, even with a shared singularity.
 The improved variable-point estimate above costs $2^{2j}$
 and $\prod_i L_0(n_i)$. Since $3T,3T^{-1}$ are integral,
 one change at each end of each entire factor costs at most
-$C_0$ in total. In descending order $n_a\le j/a$, so
+$C_0$ in total. For \eqref{eightden} use $Q$ or $Q(-X)$
+in place of the Legendre quadratic. At two the needed
+polynomial bound was proved in \eqref{eightrec}. At odd
+places $d_\lambda=Q/4$ on the left, the chain factor
+$\tau/h$ is a unit and $T,T^{-1}$ are integral. Lemma~\ref{reduction}
+therefore costs only $L_0(n_i)$ after multiplication by
+$Q^{n_i}$, likewise on the right. Integrality descends to
+$K$ coefficientwise since \eqref{eightpf} is rational.
+In descending order $n_a\le j/a$, so
 the last product divides $\mathcal L_r(l)$. Comparing coefficients
 in the initial matrices proves the assertion on each column degree
 space. For Taylor coefficients at zero the quadratic denominators
@@ -1204,8 +1409,8 @@ $A(s)^r D_*(\bar s)^r$ by $f_r(t)$ and multiply the determinant
 matrix on the right by the result. The multiplier has unit
 determinant in the local ring. Both period matrices reduce to the identity
 by the coefficient bounds of Lemma~\ref{reduction} and the
-initial terms of \eqref{pf} and \eqref{eispf} (the Eisenstein
-change is integral at the selected primes).
+initial terms of \eqref{pf}, \eqref{eispf} and \eqref{eightpf}
+(the basis changes are integral at the selected primes).
 Expand down the replaced column. All cofactors are integral.
 In the supplementary entries the factors clearing the rows are
 integral and $P_j f_r=(P f_r)^{(j)}/j!$. Before differentiation,
@@ -1244,15 +1449,16 @@ places we exclude only simultaneous vanishing of the same row.
 \subsection{From the determinant to CM roots}
 \begin{proof}[Proof of Theorem~\ref{B} at the source]
 A depth below or equal to the cutoff in Lemma~\ref{eliminate}
-or before \eqref{eisline} already suffices. Otherwise write
+or the corresponding threshold for \eqref{eisline} or
+\eqref{eightline} already suffices. Otherwise write
 $U=B(s)A(\bar s)$ and
 $V=A(s)B(\bar s)$ as formal monomials. At each prime extend
 the specified embedding to $KK_0$, and use respectively
 \[
- F_p=2(b-ic)U+2(b+ic)V\quad\text{or}\quad
- F_p=6\bar b U+6b V
+ F_p=2(b-ic)U+2(b+ic)V,\quad
+ 6\bar b U+6b V,\quad 4\bar b U+4b V
 \]
-from \eqref{small} or \eqref{eissmall}.
+from \eqref{small}, \eqref{eissmall} or \eqref{eightsmall}.
 Use the polynomial
 \[
  G_p=\prod_{\tau\in{\rm Gal}(KK_0/K)}F_p^\tau
@@ -1309,7 +1515,7 @@ This proves \eqref{many} with its original leading coefficient.
 
 \begin{proof}[Proof of Theorem~\ref{A}]
 It remains to evaluate \eqref{margin} and count primes.
-For $t=p^k$ each choice in the table gives $\mathcal E=
+For $t=p^k$ each choice in the following table gives $\mathcal E=
 k\log p/2-C_r(L)$. The last column rounds $2C_r(L)$ up.
 Use $r=1,L=0$ except for the eight directions, where $r=2$
 and we substitute the upper bound $L\le(\log163)/2$ since
@@ -1346,16 +1552,44 @@ lies between $13310.39131$ and $13310.39132$. At $p=3,19$ the
 least exponents passing the integer test $k\log p>13311$ are
 $12117,4521$, respectively. The unrounded positive-margin test
 gives $12116,4521$, and \eqref{cut} gives $7153,2669$.
+For \eqref{eightcut} use $r=1$, $\rho=2$, $g_D=4$,
+$\theta=1/2$ and $L=\log(1+\sqrt2)$. The threshold for
+positive margin is
+\[
+ T(\delta)=\frac{C_1(L)}{1-3\delta},\qquad 0<\delta<1/3 .
+\]
+For $\kappa=4$, $9333.78928<T(1/6)<9333.78929$.
+With $\kappa=2$ we obtain
+$9329.69554<T(17/100)<9329.69555$, proving \eqref{eightcut}.
+In fact $9329$ cannot suffice as a ceiling by varying $\delta$
+alone at these latter costs. Put $w=\log2$, $a=2w+3/2+L$,
+$b=11w+3/2+4L$. Then $2\delta(C_1(L)-9329(1-3\delta))$
+equals
+\[
+ (7a+b+6\cdot9329)\delta^2+
+ (7(-16a+6w)-2\cdot9329)\delta+7(64a-14w).
+\]
+Use the series above for $\log2$ and $\log((1+\sqrt2)/2)$,
+bracketing $\sqrt2$ by consecutive multiples of $10^{-24}$
+by squaring. Replacing $w,L$ by these lower estimates gives a
+lower polynomial since the log weights before expansion are
+positive by the two sums after \eqref{box}. Its leading
+coefficient exceeds $56013$ and its discriminant is between
+$-25922$ and $-25921$, proving positivity. At $13$ the first exponent passing the
+integer test is $3638$.
 These are sufficient tests only. No effective starting auxiliary
 degree is needed for the asymptotic argument.
 
 Theorem~\ref{B} applies eventually on every fixed direction
-using the first parameter choice. Infinitude follows from finite
-fibers of $J$. Above three the Gaussian prime classes modulo
-twelve are $7,11$, the Eisenstein classes $5,11$. Their union
-has density $3/4$ by the prime number theorem in arithmetic
-progressions. This leaves open other constructions at primes
-congruent to one.
+by taking $\theta=1$ and $\delta=1/10$ in \eqref{margin}.
+Infinitude follows from finite
+fibers of the nonconstant rational maps. Above three the
+Gaussian classes modulo twelve are $7,11$, the Eisenstein
+classes $5,11$. The missing units modulo $24$ are $1,13$.
+Inertness at discriminant $-8$ adds exactly $13$ among them.
+Thus the union has density $7/8$ by the prime number theorem
+in arithmetic progressions. This count is exact for the three
+prime conditions and gives no upper bound for other constructions.
 \end{proof}
 
 For an explicit Gaussian target translate the root $1$ to zero. The equation
@@ -2163,7 +2397,7 @@ over $\Q_p$, before scalar extension to a matrix algebra.
 \begin{theorem}\label{E}
 The following restrictions hold.
 \begin{enumerate}
-\item At either base conjugate elimination at a fixed
+\item At each base conjugate elimination at a fixed
 prime-field marking vanishes on anti-Frobenius directions.
 On $ABq\det Y\ne0$, adjoining finitely many differential jets
 gives no further constraint when the comparison scalar is free
@@ -2201,7 +2435,7 @@ The anti-Frobenius plane is exactly $b=0$ since $\pi$
 anticommutes with $i,i\pi$. Thus the evaluation supplies no
 nonzero linear form there. This statement concerns the marking.
 A rational coarse value in an elliptic disc need not have a
-prime-field marking. For \eqref{eisline} the anticommutator
+prime-field marking. For \eqref{eisline} and \eqref{eightline} the anticommutator
 with $\pi$ is $-p(b+\bar b)$ and the diagonal expression is
 $(b+\bar b)AB$, with the same degeneration.
 
@@ -2233,7 +2467,7 @@ $\psi:E_1\to E_2$ has degree $n$ prime to every prime in $S$.
 It is algebraic since its kernel consists of torsion points
 and the isomorphism of the quotient with the target is algebraic.
 
-Write $\psi^*\Omega'=c\Omega$ and $\eta=x\Omega$ on a model
+Write $\psi^*\Omega'=c\Omega$ and temporarily $\eta=x\Omega$ on a model
 $y^2=x^3+a_2x^2+a_4x+a_6$. In the local primitive of $\Omega$
 at each kernel point the double pole of $x'(\psi P)$ has
 coefficient $c^{-2}$ and no simple term by parity. Hence
@@ -2253,7 +2487,11 @@ $x=v^{-2}$. The formal substitution has unit linear term by
 duality. Substituting a removed principal part thus changes
 the result only by a bounded Laurent series. The pullback on
 classes really has rows $(c,0),(cc_0,n/c)$, giving a matrix
-$H$ of determinant $n$. Every Galois automorphism fixing $K$
+$H$ of determinant $n$. At discriminant $-8$ restore
+$\eta=(x+1)\Omega$ at both ends by conjugating $H$ by
+$\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$,
+so the lower left entry becomes $cc_0+c-n/c$.
+Every Galois automorphism fixing $K$
 sends $\psi$ to $\pm\psi$, since dual composition on the non-CM
 source is $\pm[n]$. Thus $H=cH_0$ with $H_0\in\mathrm{GL}_2(K)$,
 without assuming $c\in K$.
@@ -2607,7 +2845,7 @@ These examples test the local calculation below the height test.
 \item Rational differential certificates check \eqref{eispf}.
 The new tests check variable denominators through order 80,
 three markings at $p=5,D=-12$ modulo $5^{15}$ and rational
-intervals for all seven sufficient bounds and adjacent Gaussian
+intervals for the seven tabulated bounds and adjacent Gaussian
 exponents. Modulo 2017 the entries of $f_r,Xf_r,X^2f_r$ give
 ranks 24 and 102 on four paths, dropping to 12 and 27 on
 coincident paths. For three symmetric cases a degree-six row
@@ -2617,6 +2855,18 @@ Division polynomials and V\'elu quotients modulo $p^{12}$ give
 conjugate differences of valuations $2m,3m$ at $(p,l)=(19,5)$
 and $(41,7)$ respectively for $1\le m\le3$. These finite checks
 do not establish functional independence or arbitrary depth.
+\item At discriminant $-8$ we check the moving and base primitive
+identities through 32 Laurent terms, six inert reductions, Taylor terms
+through order 96 and variable divided operators through order 64.
+Modulo 2017 the restricted ranks are 8 and 34, dropping to
+4 and 9 on coincident rays. For both roots of $H_{-20}$
+modulo $13^{14}$, solve $j(x)=z$ in the zero disc. Testing
+\eqref{eightline} on the norm shell gives absolute triples
+$(4|a|,4|b_0|,4|b_1|)=(2,4,2),(11,2,1)$ with the trace
+divisibilities. For each matching signed pair, changing the
+plus sign or swapping the two coefficients breaks the congruence.
+These tests do not select an endomorphism. Rational enclosures
+check both thresholds for this family.
 \item We check \eqref{binary} on 16807 translated points and
 the determinant restriction on 3840 slope classes. The moment
 test uses 84 truncation and exponent comparisons. Both branches
